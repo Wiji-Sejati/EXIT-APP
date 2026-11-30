@@ -1,0 +1,20 @@
+{
+  "id": "usr_01",
+  "name": "Wiji Sejati Sukmoyadi",
+  "nickname": "Wiji",
+  "email": "wiji.sejati@ui.ac.id",
+  "phone": "+62 812-3456-7890",
+  "role": "investor",
+  "roleLabel": "Investor Terverifikasi",
+  "verified": true,
+  "verificationStatus": {
+    "identity": "Terverifikasi",
+    "bankAccount": "Terverifikasi",
+    "investorStatus": "Terverifikasi"
+  },
+  "riskProfile": {
+    "type": "Moderate (Menengah)",
+    "description": "Portofolio seimbang antara instrumen imbal hasil terukur dan likuiditas moderat."
+  },
+  "address": "DKI Jakarta, Indonesia"
+}

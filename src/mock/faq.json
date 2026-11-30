@@ -1,0 +1,67 @@
+{
+  "categories": [
+    {
+      "id": "panduan",
+      "title": "Panduan Penggunaan",
+      "description": "Pelajari langkah awal registrasi, navigasi dasbor, dan mekanisme dasar take-over di EXIT."
+    },
+    {
+      "id": "akun",
+      "title": "Akun & Verifikasi",
+      "description": "Prosedur verifikasi identitas (KYC), rekening bank kustodian, dan peningkatan limit transaksi."
+    },
+    {
+      "id": "transaksi",
+      "title": "Transaksi & Take-over",
+      "description": "Tata cara pengajuan penawaran, proses tawar-menawar harga, dan legalitas akta notariil."
+    },
+    {
+      "id": "biaya",
+      "title": "Biaya & Pembayaran",
+      "description": "Rincian biaya administrasi pengalihan notaris, escrow penampungan, dan pencairan dana."
+    }
+  ],
+  "faqs": [
+    {
+      "id": "faq-01",
+      "category": "panduan",
+      "question": "Apa itu EXIT dan bagaimana cara kerjanya?",
+      "answer": "EXIT (Early Investment Take Over) adalah platform web yang memfasilitasi pengalihan dan pengambilalihan posisi investasi antar-investor terverifikasi secara terstruktur, transparan, dan sah secara hukum sebelum masa jatuh tempo instrumen berakhir."
+    },
+    {
+      "id": "faq-02",
+      "category": "transaksi",
+      "question": "Bagaimana cara melakukan take-over posisi investasi?",
+      "answer": "Pilih posisi investasi di Marketplace, pelajari rincian nominal, tenor, dan imbal hasil, kemudian ajukan penawaran. Setelah pihak penjual menyetujui harga (atau melalui tahap negosiasi), akta pengalihan posisi disahkan oleh notaris rekanan dan hak penerimaan imbal hasil resmi berpindah kepada Anda."
+    },
+    {
+      "id": "faq-03",
+      "category": "biaya",
+      "question": "Apa saja instrumen investasi yang tersedia di EXIT?",
+      "answer": "Saat ini EXIT memfasilitasi posisi investasi dari mitra penyelenggara resmi, mencakup pinjaman produktif P2P Lending dan surat berharga Securities Crowdfunding (saham dan sukuk mudharabah)."
+    },
+    {
+      "id": "faq-04",
+      "category": "akun",
+      "question": "Apakah dana dan posisi saya aman selama proses pengalihan?",
+      "answer": "Seluruh transaksi pengalihan diproses melalui rekening penampungan resmi (escrow) bank kustodian dan setiap peralihan hak kepemilikan didokumentasikan dalam berita acara notariil resmi."
+    }
+  ],
+  "supportContacts": {
+    "liveChat": {
+      "title": "Live Chat",
+      "subtitle": "Balasan langsung dari tim support EXIT",
+      "action": "Mulai Chat"
+    },
+    "email": {
+      "title": "Email Dukungan",
+      "value": "support@exit.id",
+      "action": "Kirim Email"
+    },
+    "whatsapp": {
+      "title": "WhatsApp Resmi",
+      "value": "+62 811-1234-5678",
+      "action": "Chat WhatsApp"
+    }
+  }
+}

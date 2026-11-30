@@ -1,0 +1,66 @@
+{
+  "myOffers": [
+    {
+      "id": "off-01",
+      "title": "Take-over Proyek UMKM",
+      "tenor": "Tenor 12 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp75.000.000",
+      "selisihHarga": "-2,1%",
+      "status": "Menunggu",
+      "partner": "Mitra A",
+      "date": "10 Nov 2026",
+      "bidders": 2
+    },
+    {
+      "id": "off-02",
+      "title": "Take-over Proyek Logistik",
+      "tenor": "Tenor 18 bulan",
+      "instrument": "SCF",
+      "nominal": "Rp100.000.000",
+      "selisihHarga": "+1,5%",
+      "status": "Disetujui",
+      "partner": "Mitra B",
+      "date": "08 Nov 2026",
+      "bidders": 4
+    },
+    {
+      "id": "off-03",
+      "title": "Take-over Produksi",
+      "tenor": "Tenor 9 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp50.000.000",
+      "selisihHarga": "0,0%",
+      "status": "Ditolak",
+      "partner": "Mitra C",
+      "date": "05 Nov 2026",
+      "bidders": 0
+    }
+  ],
+  "followedOffers": [
+    {
+      "id": "f-off-01",
+      "title": "Ambil Alih Fasilitas Cold Storage",
+      "tenor": "Tenor 24 bulan",
+      "instrument": "SCF",
+      "nominal": "Rp120.000.000",
+      "selisihHarga": "-3,0%",
+      "status": "Dalam Negosiasi",
+      "partner": "Mitra A",
+      "date": "09 Nov 2026",
+      "bidders": 3
+    },
+    {
+      "id": "f-off-02",
+      "title": "Pengadaan Mesin Kemasan",
+      "tenor": "Tenor 12 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp60.000.000",
+      "selisihHarga": "-1,0%",
+      "status": "Menunggu",
+      "partner": "Mitra B",
+      "date": "07 Nov 2026",
+      "bidders": 1
+    }
+  ]
+}

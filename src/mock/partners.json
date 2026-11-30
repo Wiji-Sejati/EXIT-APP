@@ -1,0 +1,48 @@
+{
+  "partners": [
+    {
+      "id": "partner-a",
+      "name": "Mitra A",
+      "category": "P2P Lending",
+      "badge": "Mitra Resmi",
+      "instrumentsCount": 14,
+      "volume": "Rp4,8 Miliar",
+      "licenseInfo": "Terdaftar dan diawasi oleh Otoritas Jasa Keuangan (OJK)",
+      "description": "Platform penyelenggara layanan pendanaan bersama berbasis teknologi informasi untuk UMKM produktif.",
+      "services": ["Pembiayaan Modal Kerja", "Invoice Financing", "Supply Chain Financing"]
+    },
+    {
+      "id": "partner-b",
+      "name": "Mitra B",
+      "category": "P2P Lending",
+      "badge": "Mitra Resmi",
+      "instrumentsCount": 11,
+      "volume": "Rp3,2 Miliar",
+      "licenseInfo": "Terdaftar dan berizin resmi OJK",
+      "description": "Fokus pada pendanaan mikro pedesaan dan pemberdayaan rantai pasok agribisnis nusantara.",
+      "services": ["Pembiayaan Pertanian", "Modal Petani Mandiri", "Pengadaan Alat Panen"]
+    },
+    {
+      "id": "partner-c",
+      "name": "Mitra C",
+      "category": "SCF",
+      "badge": "Mitra Resmi",
+      "instrumentsCount": 9,
+      "volume": "Rp6,5 Miliar",
+      "licenseInfo": "Penyelenggara Securities Crowdfunding berizin OJK",
+      "description": "Platform urun dana efek saham dan sukuk untuk bisnis waralaba, manufaktur, dan F&B berkembang.",
+      "services": ["Penerbitan Saham Bisnis", "Sukuk Mudharabah", "Ekspansi Gerai"]
+    },
+    {
+      "id": "partner-d",
+      "name": "Mitra D",
+      "category": "P2P Lending",
+      "badge": "Mitra Resmi",
+      "instrumentsCount": 8,
+      "volume": "Rp2,9 Miliar",
+      "licenseInfo": "Platform fintech lending berizin OJK",
+      "description": "Penyedia pembiayaan korporasi logistik, armada distribusi barang konsumen, dan pergudangan modern.",
+      "services": ["Leasing Armada", "Modal Kerja Kargo", "Pembiayaan Gudang"]
+    }
+  ]
+}

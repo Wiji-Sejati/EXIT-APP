@@ -1,0 +1,62 @@
+{
+  "activeNegotiations": [
+    {
+      "id": "neg-01",
+      "title": "Take-over Proyek UMKM",
+      "tenor": "Tenor 12 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp75.000.000",
+      "status": "Dalam Negosiasi",
+      "counterparty": "Investor Rekanan #402",
+      "latestOffer": "Rp73.500.000",
+      "history": [
+        { "party": "Pihak Penjual", "amount": "Rp75.000.000", "note": "Harga pembukaan", "time": "08 Nov 2026, 10:00" },
+        { "party": "Investor Rekanan #402", "amount": "Rp72.000.000", "note": "Permintaan diskon 4%", "time": "08 Nov 2026, 14:20" },
+        { "party": "Anda (Penjual)", "amount": "Rp73.500.000", "note": "Tawaran balik (diskon 2%)", "time": "09 Nov 2026, 09:15" }
+      ]
+    },
+    {
+      "id": "neg-02",
+      "title": "Take-over Proyek Logistik",
+      "tenor": "Tenor 18 bulan",
+      "instrument": "SCF",
+      "nominal": "Rp100.000.000",
+      "status": "Disepakati",
+      "counterparty": "Investor Rekanan #108",
+      "latestOffer": "Rp100.000.000",
+      "history": [
+        { "party": "Pihak Penjual", "amount": "Rp100.000.000", "note": "Harga kesepakatan final", "time": "07 Nov 2026, 16:00" },
+        { "party": "Investor Rekanan #108", "amount": "Rp100.000.000", "note": "Disetujui tanpa perubahan klausul", "time": "08 Nov 2026, 11:30" }
+      ]
+    },
+    {
+      "id": "neg-03",
+      "title": "Take-over Produksi",
+      "tenor": "Tenor 9 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp50.000.000",
+      "status": "Dibatalkan",
+      "counterparty": "Investor Rekanan #215",
+      "latestOffer": "Rp46.000.000",
+      "history": [
+        { "party": "Investor Rekanan #215", "amount": "Rp46.000.000", "note": "Diskon terlalu tinggi", "time": "04 Nov 2026, 13:00" },
+        { "party": "Sistem", "amount": "-", "note": "Dibatalkan karena masa penawaran kedaluwarsa", "time": "06 Nov 2026, 00:00" }
+      ]
+    }
+  ],
+  "historyNegotiations": [
+    {
+      "id": "neg-hist-01",
+      "title": "Take-over Gudang Farmasi",
+      "tenor": "Tenor 24 bulan",
+      "instrument": "SCF",
+      "nominal": "Rp150.000.000",
+      "status": "Disepakati",
+      "counterparty": "Investor Rekanan #311",
+      "latestOffer": "Rp148.000.000",
+      "history": [
+        { "party": "Pihak Pembeli", "amount": "Rp148.000.000", "note": "Transaksi rampung dinotariskan", "time": "15 Okt 2026, 14:00" }
+      ]
+    }
+  ]
+}

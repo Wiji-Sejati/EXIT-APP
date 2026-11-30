@@ -1,0 +1,71 @@
+{
+  "user": {
+    "name": "Wiji Sejati Sukmoyadi",
+    "nickname": "Wiji",
+    "email": "wiji.sejati@email.com",
+    "role": "Investor Terverifikasi"
+  },
+  "stats": [
+    {
+      "id": "nilai-portofolio",
+      "title": "Nilai Portofolio",
+      "value": "Rp325.000.000",
+      "variant": "navy",
+      "subtext": "Total nilai aset terdaftar"
+    },
+    {
+      "id": "total-imbal-hasil",
+      "title": "Total Imbal Hasil",
+      "value": "Rp26.715.000",
+      "badge": "+8,21%",
+      "subtext": "Akumulasi yield berjalan"
+    },
+    {
+      "id": "posisi-aktif",
+      "title": "Posisi Aktif",
+      "value": "8 Posisi",
+      "subtext": "2 instrumen terverifikasi"
+    }
+  ],
+  "activitiesSummary": [
+    {
+      "id": "offers",
+      "label": "Penawaran Baru",
+      "count": 3,
+      "route": "/app/offers",
+      "detail": "3 posisi ditawarkan di pasar"
+    },
+    {
+      "id": "requests",
+      "label": "Permintaan Take-over",
+      "count": 2,
+      "route": "/app/requests",
+      "detail": "2 pengajuan menunggu konfirmasi"
+    },
+    {
+      "id": "negotiations",
+      "label": "Negosiasi Aktif",
+      "count": 1,
+      "route": "/app/negotiations",
+      "detail": "1 proses counter-offer berjalan"
+    }
+  ],
+  "performance": {
+    "period": "Jan - Jun 2026",
+    "growthBadge": "+8,21%",
+    "data": [
+      { "month": "Jan", "value": 300 },
+      { "month": "Feb", "value": 305 },
+      { "month": "Mar", "value": 312 },
+      { "month": "Apr", "value": 318 },
+      { "month": "Mei", "value": 322 },
+      { "month": "Jun", "value": 325 }
+    ]
+  },
+  "banner": {
+    "title": "Temukan Peluang Take-over",
+    "description": "Jelajahi posisi investasi dari berbagai mitra terpercaya.",
+    "ctaLabel": "Ke Marketplace ->",
+    "ctaRoute": "/app/marketplace"
+  }
+}

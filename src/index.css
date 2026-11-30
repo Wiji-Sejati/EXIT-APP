@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Brand */
+  --color-navy: #081F3B;
+  --color-ivory: #F8F5EF;
+  --color-gold: #D4A657;
+  --color-surface: #FFFFFF;
+  --color-ink: #081F3B;
+  --color-ink-muted: rgba(8, 31, 59, 0.65);
+  --color-border: rgba(8, 31, 59, 0.12);
+
+  /* Status */
+  --color-success: #2E8B57;
+  --color-pending: #D99028;
+  --color-error: #C94C4C;
+  --color-info: #2C8C83;
+
+  /* Typography */
+  --font-body: 'Inter', system-ui, sans-serif;
+  --text-h1: 700 36px/44px var(--font-body);
+  --text-h2: 600 24px/32px var(--font-body);
+  --text-sub: 600 18px/24px var(--font-body);
+  --text-body: 400 16px/24px var(--font-body);
+  --text-body-sm: 400 14px/20px var(--font-body);
+  --text-caption: 500 12px/16px var(--font-body);
+
+  /* Shape & spacing */
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --space-base: 8px;
+  --shadow-card: 0 1px 3px rgba(8, 31, 59, 0.08);
+
+  /* Layout dashboard */
+  --sidebar-width: 240px;
+  --topbar-height: 64px;
+  --content-max: 1200px;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-ivory);
+  color: var(--color-ink);
+  margin: 0;
+  padding: 0;
+  -webkit-font-smoothing: antialiased;
+}

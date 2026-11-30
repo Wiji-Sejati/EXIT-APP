@@ -1,0 +1,46 @@
+{
+  "buyRequests": [
+    {
+      "id": "req-01",
+      "title": "Ambil Alih Posisi UMKM",
+      "tenor": "Tenor 12 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp75.000.000",
+      "status": "Menunggu",
+      "partner": "Mitra A",
+      "submittedDate": "09 Nov 2026, 10:15"
+    },
+    {
+      "id": "req-02",
+      "title": "Ambil Alih Proyek Infrastruktur",
+      "tenor": "Tenor 18 bulan",
+      "instrument": "SCF",
+      "nominal": "Rp120.000.000",
+      "status": "Disetujui",
+      "partner": "Mitra B",
+      "submittedDate": "07 Nov 2026, 14:30"
+    },
+    {
+      "id": "req-03",
+      "title": "Ambil Alih Modal Kerja",
+      "tenor": "Tenor 9 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp50.000.000",
+      "status": "Ditolak",
+      "partner": "Mitra C",
+      "submittedDate": "04 Nov 2026, 09:00"
+    }
+  ],
+  "sellRequests": [
+    {
+      "id": "sreq-01",
+      "title": "Permohonan Pengalihan Portofolio Batik",
+      "tenor": "Tenor 8 bulan",
+      "instrument": "P2P Lending",
+      "nominal": "Rp65.000.000",
+      "status": "Disetujui",
+      "partner": "Mitra A",
+      "submittedDate": "06 Nov 2026, 11:45"
+    }
+  ]
+}

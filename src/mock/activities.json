@@ -1,0 +1,44 @@
+{
+  "activities": [
+    {
+      "id": "act-01",
+      "type": "Take-over Berhasil",
+      "date": "10 Nov 2026, 14.32",
+      "nominal": "Rp100.000.000",
+      "status": "Selesai",
+      "instrument": "SCF",
+      "detail": "Pengalihan posisi pendanaan ekspansi gerai F&B selesai dinotariskan.",
+      "receipt": "EXIT-TRX-20261110-001.pdf"
+    },
+    {
+      "id": "act-02",
+      "type": "Permintaan Take-over",
+      "date": "09 Nov 2026, 16.30",
+      "nominal": "Rp100.000.000",
+      "status": "Dalam Proses",
+      "instrument": "P2P Lending",
+      "detail": "Pengajuan ambil alih proyek UMKM diteruskan ke tim legal notaris rekanan.",
+      "receipt": null
+    },
+    {
+      "id": "act-03",
+      "type": "Negosiasi",
+      "date": "06 Nov 2026, 11.20",
+      "nominal": "Rp50.000.000",
+      "status": "Dibatalkan",
+      "instrument": "P2P Lending",
+      "detail": "Negosiasi harga penawaran produksi dibatalkan oleh pihak pembeli.",
+      "receipt": null
+    },
+    {
+      "id": "act-04",
+      "type": "Take-over Berhasil",
+      "date": "01 Nov 2026, 09.15",
+      "nominal": "Rp65.000.000",
+      "status": "Selesai",
+      "instrument": "P2P Lending",
+      "detail": "Dana pengalihan posisi piutang batik telah masuk ke rekening kustodian.",
+      "receipt": "EXIT-TRX-20261101-089.pdf"
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "summary": {
+    "totalPortofolio": "Rp325.000.000",
+    "totalPortofolioNumber": 325000000,
+    "totalImbalHasil": "Rp26.715.000",
+    "totalImbalHasilNumber": 26715000,
+    "rataRataReturn": "8,21% p.a."
+  },
+  "allocation": [
+    { "name": "P2P Lending", "value": 60, "nominal": "Rp195.000.000", "color": "#081F3B" },
+    { "name": "SCF", "value": 40, "nominal": "Rp130.000.000", "color": "#D4A657" }
+  ],
+  "performance": [
+    { "month": "Jan", "portofolio": 300, "yield": 22.5 },
+    { "month": "Feb", "portofolio": 305, "yield": 23.2 },
+    { "month": "Mar", "portofolio": 312, "yield": 24.1 },
+    { "month": "Apr", "portofolio": 318, "yield": 25.0 },
+    { "month": "Mei", "portofolio": 322, "yield": 25.8 },
+    { "month": "Jun", "portofolio": 325, "yield": 26.7 }
+  ],
+  "positions": [
+    {
+      "id": "pos-01",
+      "title": "Pembiayaan Bahan Baku UMKM Batik",
+      "partner": "Mitra A",
+      "instrument": "P2P Lending",
+      "nominal": "Rp65.000.000",
+      "yield": "11,2% p.a.",
+      "tenorSisa": "8 bulan",
+      "status": "Aktif"
+    },
+    {
+      "id": "pos-02",
+      "title": "Ekspansi Outlet Kopi Susu",
+      "partner": "Mitra B",
+      "instrument": "SCF",
+      "nominal": "Rp80.000.000",
+      "yield": "12,4% p.a.",
+      "tenorSisa": "14 bulan",
+      "status": "Aktif"
+    },
+    {
+      "id": "pos-03",
+      "title": "Rantai Pasok Sayuran Hidroponik",
+      "partner": "Mitra C",
+      "instrument": "P2P Lending",
+      "nominal": "Rp45.000.000",
+      "yield": "10,8% p.a.",
+      "tenorSisa": "6 bulan",
+      "status": "Aktif"
+    },
+    {
+      "id": "pos-04",
+      "title": "Sukuk Fasilitas Gudang Kargo",
+      "partner": "Mitra A",
+      "instrument": "SCF",
+      "nominal": "Rp50.000.000",
+      "yield": "13,0% p.a.",
+      "tenorSisa": "18 bulan",
+      "status": "Aktif"
+    },
+    {
+      "id": "pos-05",
+      "title": "Armada Truk Rantai Pendingin",
+      "partner": "Mitra D",
+      "instrument": "P2P Lending",
+      "nominal": "Rp85.000.000",
+      "yield": "11,5% p.a.",
+      "tenorSisa": "11 bulan",
+      "status": "Aktif"
+    }
+  ]
+}
