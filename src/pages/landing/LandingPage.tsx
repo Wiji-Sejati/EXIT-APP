@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { Suspense, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import {
   ArrowRight,
@@ -15,28 +15,78 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Accordion, AccordionItem } from '@/components/ui/Accordion';
+import { AccordionItem } from '@/components/ui/Accordion';
+import '@/components/landing/landingAnimations.css';
+import {
+  useActiveSectionAndScroll,
+  useElementInViewport,
+  useIsMobileViewport,
+  usePrefersReducedMotion,
+  useScrollRevealOnce,
+} from '@/components/landing/useLandingScroll';
+import { LandingAccordion } from '@/components/landing/LandingAccordion';
+import { CountUpNumber } from '@/components/landing/CountUpNumber';
+import { TiltCard } from '@/components/landing/TiltCard';
+import { Hero3DErrorBoundary } from '@/components/landing/Hero3DErrorBoundary';
+
+const Hero3D = React.lazy(() => import('@/components/landing/Hero3D'));
 
 export const LandingPage: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [pointerOffset, setPointerOffset] = useState({ x: 0, y: 0 });
   const navigate = useNavigate();
+
+  const heroSectionRef = useRef<HTMLElement | null>(null);
+  const isHeroVisible = useElementInViewport(heroSectionRef);
+  const isMobile = useIsMobileViewport(768);
+  const prefersReducedMotion = usePrefersReducedMotion();
+
+  const navLinks = useMemo(
+    () => [
+      { id: 'informasi-dasar', label: 'Beranda' },
+      { id: 'cara-kerja', label: 'Cara Kerja' },
+      { id: 'fitur', label: 'Fitur' },
+      { id: 'faq', label: 'FAQ' },
+      { id: 'about-us', label: 'About Us' },
+      { id: 'kebijakan-privasi', label: 'Kebijakan Privasi' },
+    ],
+    []
+  );
+
+  const sectionIds = useMemo(() => navLinks.map((n) => n.id), [navLinks]);
+  const { isScrolled, activeSection, scrollProgress } =
+    useActiveSectionAndScroll(sectionIds);
+
+  const caraKerjaReveal = useScrollRevealOnce<HTMLElement>(0.12);
+  const fiturReveal = useScrollRevealOnce<HTMLElement>(0.12);
+  const faqReveal = useScrollRevealOnce<HTMLElement>(0.12);
+  const aboutReveal = useScrollRevealOnce<HTMLElement>(0.12);
+  const privasiReveal = useScrollRevealOnce<HTMLElement>(0.12);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
     const element = document.getElementById(id);
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({
+        behavior: prefersReducedMotion ? 'auto' : 'smooth',
+      });
     }
   };
 
-  const navLinks = [
-    { id: 'informasi-dasar', label: 'Beranda' },
-    { id: 'cara-kerja', label: 'Cara Kerja' },
-    { id: 'fitur', label: 'Fitur' },
-    { id: 'faq', label: 'FAQ' },
-    { id: 'about-us', label: 'About Us' },
-    { id: 'kebijakan-privasi', label: 'Kebijakan Privasi' },
-  ];
+  const handleHeroMouseMove = (e: React.MouseEvent<HTMLElement>) => {
+    if (isMobile || prefersReducedMotion || !heroSectionRef.current) return;
+    const rect = heroSectionRef.current.getBoundingClientRect();
+    const x = ((e.clientX - rect.left) / rect.width - 0.5) * 2;
+    const y = ((e.clientY - rect.top) / rect.height - 0.5) * 2;
+    setPointerOffset({
+      x: Math.max(-1, Math.min(1, x)),
+      y: Math.max(-1, Math.min(1, y)),
+    });
+  };
+
+  const handleHeroMouseLeave = () => {
+    setPointerOffset({ x: 0, y: 0 });
+  };
 
   const steps = [
     {
@@ -411,25 +461,34 @@ export const LandingPage: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-ivory text-ink flex flex-col font-sans overflow-x-hidden">
-      {/* Sticky Top Navbar */}
-      <header className="h-topbar bg-surface border-b border-border sticky top-0 z-40 px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2">
+      {/* Sticky Top Navbar dengan blur & bayangan saat scroll + garis emas active */}
+      <header
+        className={`h-topbar sticky top-0 z-40 px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 transition-all duration-300 ease-out border-b ${isScrolled
+            ? 'bg-surface/90 backdrop-blur-md border-border shadow-md'
+            : 'bg-surface border-border'
+          }`}
+      >
         <div className="flex items-center gap-6 lg:gap-8 min-w-0">
           <Link to="/" className="flex items-center flex-shrink-0">
             <img src="/logo-full.png" alt="EXIT Logo" className="h-7 sm:h-9 w-auto" />
           </Link>
 
-          {/* Desktop Navigation Links (Anchor Scroll) */}
+          {/* Desktop Navigation Links (Anchor Scroll + Active Underline) */}
           <nav className="hidden lg:flex items-center gap-5 text-xs font-semibold text-navy whitespace-nowrap">
-            {navLinks.map((item) => (
-              <button
-                key={item.id}
-                type="button"
-                onClick={() => scrollToSection(item.id)}
-                className="hover:text-gold transition-colors"
-              >
-                {item.label}
-              </button>
-            ))}
+            {navLinks.map((item) => {
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => scrollToSection(item.id)}
+                  className={`landing-nav-item transition-colors duration-200 ${isActive ? 'is-active text-navy' : 'text-navy/75 hover:text-navy'
+                    }`}
+                >
+                  {item.label}
+                </button>
+              );
+            })}
           </nav>
         </div>
 
@@ -438,6 +497,7 @@ export const LandingPage: React.FC = () => {
           <Button
             variant="outline"
             size="sm"
+            className="transition-colors duration-300"
             onClick={() => navigate('/login')}
           >
             Masuk
@@ -445,6 +505,7 @@ export const LandingPage: React.FC = () => {
           <Button
             variant="primary"
             size="sm"
+            className="transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_6px_16px_rgba(212,166,87,0.35)]"
             onClick={() => navigate('/register')}
           >
             Daftar
@@ -453,7 +514,7 @@ export const LandingPage: React.FC = () => {
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="lg:hidden p-1.5 text-navy hover:bg-ivory rounded"
+            className="lg:hidden p-1.5 text-navy hover:bg-ivory rounded transition-colors"
             aria-label="Toggle Menu"
           >
             {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
@@ -463,27 +524,49 @@ export const LandingPage: React.FC = () => {
 
       {/* Mobile / Tablet Hamburger Drawer Menu */}
       {mobileMenuOpen && (
-        <div className="lg:hidden bg-surface border-b border-border px-4 py-3 space-y-1 z-30 shadow-md sticky top-[64px]">
-          {navLinks.map((item) => (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => scrollToSection(item.id)}
-              className="w-full text-left py-2 px-2 rounded text-xs font-semibold text-navy hover:bg-ivory transition-colors"
-            >
-              {item.label}
-            </button>
-          ))}
+        <div className="lg:hidden bg-surface/95 backdrop-blur-md border-b border-border px-4 py-3 space-y-1 z-30 shadow-md sticky top-[64px]">
+          {navLinks.map((item) => {
+            const isActive = activeSection === item.id;
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => scrollToSection(item.id)}
+                className={`w-full text-left py-2 px-3 rounded text-xs font-semibold transition-colors flex items-center justify-between ${isActive
+                    ? 'bg-ivory text-navy border-l-2 border-gold'
+                    : 'text-navy/80 hover:bg-ivory'
+                  }`}
+              >
+                <span>{item.label}</span>
+              </button>
+            );
+          })}
         </div>
       )}
 
-      {/* 1. Informasi Dasar (#informasi-dasar) - Hero */}
+      {/* 1. Informasi Dasar (#informasi-dasar) - Hero dengan Efek Stagger, Shimmer, dan 3D */}
       <section
         id="informasi-dasar"
+        ref={heroSectionRef}
+        onMouseMove={handleHeroMouseMove}
+        onMouseLeave={handleHeroMouseLeave}
         className="relative bg-navy text-white overflow-hidden py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12"
       >
-        {/* Sweep Gold SVG Kurva Halus */}
-        <div className="absolute inset-0 pointer-events-none opacity-70" aria-hidden="true">
+        {/* Sweep Gold SVG Kurva Halus dengan Drift Perlahan */}
+        <div
+          className="absolute inset-0 pointer-events-none opacity-70 landing-svg-drift"
+          aria-hidden="true"
+          style={
+            !isMobile && !prefersReducedMotion
+              ? {
+                transform: `translate3d(${(pointerOffset.x * -8).toFixed(1)}px, ${(
+                  pointerOffset.y * -6
+                ).toFixed(1)}px, 0)`,
+                transition: 'transform 300ms ease-out',
+              }
+              : undefined
+          }
+        >
           <svg
             className="w-full h-full object-cover"
             viewBox="0 0 1200 600"
@@ -495,13 +578,13 @@ export const LandingPage: React.FC = () => {
               d="M-100 350 C 300 150, 600 550, 1300 200"
               className="stroke-gold"
               strokeWidth="2.5"
-              strokeOpacity="0.6"
+              strokeOpacity="0.55"
             />
             <path
               d="M-50 400 C 350 200, 650 600, 1350 250"
               className="stroke-gold"
               strokeWidth="1.5"
-              strokeOpacity="0.3"
+              strokeOpacity="0.28"
             />
             <circle
               cx="1000"
@@ -509,24 +592,51 @@ export const LandingPage: React.FC = () => {
               r="220"
               className="stroke-gold"
               strokeWidth="1"
-              strokeOpacity="0.2"
+              strokeOpacity="0.18"
             />
           </svg>
         </div>
 
-        <div className="relative z-10 max-w-content mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-          <div className="lg:col-span-8 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-gold text-xs font-semibold border border-white/15">
+        {/* Partikel Emas Halus Melayang (Hanya Desktop/Tablet) */}
+        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
+          <span
+            className="landing-particle w-1.5 h-1.5"
+            style={{ top: '18%', left: '12%', animationDelay: '0s' }}
+          />
+          <span
+            className="landing-particle w-2 h-2"
+            style={{ top: '72%', left: '24%', animationDelay: '1.8s' }}
+          />
+          <span
+            className="landing-particle w-1.5 h-1.5"
+            style={{ top: '26%', left: '54%', animationDelay: '0.9s' }}
+          />
+          <span
+            className="landing-particle w-2 h-2"
+            style={{ top: '80%', left: '62%', animationDelay: '2.6s' }}
+          />
+          <span
+            className="landing-particle w-1.5 h-1.5"
+            style={{ top: '16%', right: '14%', animationDelay: '1.2s' }}
+          />
+        </div>
+
+        <div className="relative z-10 max-w-content mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+          {/* Kolom Teks Kiri */}
+          <div className="lg:col-span-7 space-y-5">
+            <div className="landing-hero-enter landing-hero-delay-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-gold text-xs font-semibold border border-white/15">
               <span className="w-2 h-2 rounded-full bg-gold flex-shrink-0" />
               <span>EXIT — Early Investment Take Over</span>
             </div>
 
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            <h1 className="landing-hero-enter landing-hero-delay-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
               Wujudkan Likuiditas Investasi yang{' '}
-              <span className="text-gold">Lebih Fleksibel</span>
+              <span className="landing-gold-shimmer inline-block">
+                Lebih Fleksibel
+              </span>
             </h1>
 
-            <div className="space-y-3 text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed font-normal">
+            <div className="landing-hero-enter landing-hero-delay-3 space-y-3 text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed font-normal">
               <p>
                 EXIT adalah platform perantara yang mempertemukan investor yang ingin mengalihkan posisi investasinya dengan calon investor yang mencari peluang investasi melalui mekanisme take-over.
               </p>
@@ -535,15 +645,16 @@ export const LandingPage: React.FC = () => {
               </p>
             </div>
 
-            <p className="text-sm sm:text-base font-bold text-gold tracking-wide">
+            <p className="landing-hero-enter landing-hero-delay-4 text-sm sm:text-base font-bold text-gold tracking-wide">
               Your Investment, Your Exit.
             </p>
 
-            <div className="flex flex-wrap items-center gap-3 pt-2">
+            <div className="landing-hero-enter landing-hero-delay-5 flex flex-wrap items-center gap-3 pt-2">
               <Button
                 variant="primary"
                 size="lg"
                 iconRight={ArrowRight}
+                className="group transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(212,166,87,0.38)] [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1"
                 onClick={() => navigate('/register')}
               >
                 Daftar
@@ -552,7 +663,7 @@ export const LandingPage: React.FC = () => {
               <Button
                 variant="secondary"
                 size="lg"
-                className="border-white/30 text-white hover:bg-white/10 hover:text-white"
+                className="border-white/30 text-white transition-all duration-300 ease-out hover:bg-white/15 hover:border-white/60 hover:text-white"
                 onClick={() => navigate('/login')}
               >
                 Masuk
@@ -560,37 +671,88 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Ringkasan Ekosistem EXIT di Sisi Kanan */}
-          <div className="lg:col-span-4">
-            <div className="bg-surface/10 backdrop-blur-md rounded-lg p-5 sm:p-6 border border-white/15 space-y-4">
-              <span className="text-xs font-bold text-gold uppercase tracking-wider block">
-                Ringkasan Ekosistem EXIT
-              </span>
-              <div className="space-y-3 text-xs">
-                <div className="p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
-                  <span className="text-white/75">Instrumen Tersedia:</span>
-                  <span className="font-bold text-white text-right">P2P Lending & SCF</span>
+          {/* Kolom Kanan: Scene 3D Interaktif + Kartu Ringkasan Ekosistem EXIT */}
+          <div className="lg:col-span-5 relative flex items-center justify-center py-4 lg:py-8">
+            {/* Three.js Canvas Prosedural Transparan di Belakang/Sekitar Kartu */}
+            <div className="absolute -inset-4 sm:-inset-8 lg:-inset-10 z-0 pointer-events-none">
+              <Hero3DErrorBoundary fallback={null}>
+                <Suspense fallback={null}>
+                  <Hero3D
+                    isHeroVisible={isHeroVisible}
+                    isMobile={isMobile}
+                    prefersReducedMotion={prefersReducedMotion}
+                    scrollProgress={scrollProgress}
+                    pointerOffset={pointerOffset}
+                  />
+                </Suspense>
+              </Hero3DErrorBoundary>
+            </div>
+
+            {/* Kartu Ringkasan Ekosistem EXIT dengan CSS 3D Tilt + Float */}
+            <div className="relative z-10 w-full max-w-md lg:max-w-none">
+              <TiltCard
+                maxTilt={6}
+                translateZ={16}
+                glareOpacity={0.18}
+                disableDepthLift
+                className="rounded-lg"
+              >
+                <div className="landing-hero-float bg-navy/75 backdrop-blur-md rounded-lg p-5 sm:p-6 border border-gold/30 space-y-4">
+                  <span className="text-xs font-bold text-gold uppercase tracking-wider block">
+                    Ringkasan Ekosistem EXIT
+                  </span>
+                  <div className="space-y-3 text-xs">
+                    <div className="landing-hero-enter landing-hero-delay-2 p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
+                      <span className="text-white/75">Instrumen Tersedia:</span>
+                      <span className="font-bold text-white text-right">
+                        P2P Lending & SCF
+                      </span>
+                    </div>
+                    <div className="landing-hero-enter landing-hero-delay-3 p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
+                      <span className="text-white/75">Mekanisme Utama:</span>
+                      <span className="font-bold text-white text-right">
+                        Take-Over Posisi
+                      </span>
+                    </div>
+                    <div className="landing-hero-enter landing-hero-delay-4 p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
+                      <span className="text-white/75">Tata Kelola Proses:</span>
+                      <span className="font-bold text-gold text-right">
+                        Terstruktur & Terpantau
+                      </span>
+                    </div>
+                  </div>
                 </div>
-                <div className="p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
-                  <span className="text-white/75">Mekanisme Utama:</span>
-                  <span className="font-bold text-white text-right">Take-Over Posisi</span>
-                </div>
-                <div className="p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
-                  <span className="text-white/75">Tata Kelola Proses:</span>
-                  <span className="font-bold text-gold text-right">Terstruktur & Terpantau</span>
-                </div>
-              </div>
+              </TiltCard>
             </div>
           </div>
+        </div>
+
+        {/* Pembatas Kurva Halus Hero -> Cara Kerja */}
+        <div
+          className="absolute bottom-0 left-0 right-0 pointer-events-none overflow-hidden leading-none"
+          aria-hidden="true"
+        >
+          <svg
+            className="w-full h-6 sm:h-10 text-surface"
+            viewBox="0 0 1440 48"
+            preserveAspectRatio="none"
+            fill="currentColor"
+          >
+            <path d="M0,48 L1440,48 L1440,16 C1080,48 360,0 0,32 Z" />
+          </svg>
         </div>
       </section>
 
       {/* 2. Cara Kerja (#cara-kerja) */}
       <section
         id="cara-kerja"
-        className="py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-surface border-b border-border"
+        ref={caraKerjaReveal.ref}
+        className="relative py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-surface"
       >
-        <div className="max-w-content mx-auto space-y-10">
+        <div
+          className={`max-w-content mx-auto space-y-10 landing-reveal ${caraKerjaReveal.isVisible ? 'is-visible' : ''
+            }`}
+        >
           <div className="text-center space-y-2.5 max-w-2xl mx-auto">
             <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
               Cara Kerja
@@ -603,82 +765,123 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {steps.map((st) => (
-              <div
-                key={st.number}
-                className="p-6 bg-ivory rounded-lg border border-border space-y-3 relative overflow-hidden shadow-card"
-              >
-                <span className="text-3xl font-bold text-navy/10 absolute right-4 top-3 pointer-events-none">
-                  {st.number}
-                </span>
-                <span className="w-8 h-8 rounded-full bg-gold text-navy font-bold text-xs flex items-center justify-center">
-                  {st.number}
-                </span>
-                <h3 className="text-sm sm:text-base font-bold text-navy leading-snug">
-                  {st.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                  {st.description}
-                </p>
-              </div>
-            ))}
+          <div className="relative">
+            {/* Garis Penghubung Antar Langkah saat Masuk Layar */}
+            <div
+              aria-hidden="true"
+              className="hidden lg:block absolute top-10 left-8 right-8 h-0.5 bg-gradient-to-r from-gold/25 via-gold to-gold/25 landing-connector-line pointer-events-none"
+            />
+
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 relative z-10">
+              {steps.map((st, idx) => (
+                <div
+                  key={st.number}
+                  className={`landing-reveal h-full ${caraKerjaReveal.isVisible ? 'is-visible' : ''
+                    }`}
+                  style={{ transitionDelay: `${idx * 100}ms` }}
+                >
+                  <TiltCard className="h-full rounded-lg bg-ivory border border-border">
+                    <div className="p-6 space-y-3 relative overflow-hidden h-full">
+                      <span className="text-3xl font-bold text-navy/10 absolute right-4 top-3 pointer-events-none">
+                        <CountUpNumber target={idx + 1} padZero={2} />
+                      </span>
+                      <span className="landing-card-icon w-8 h-8 rounded-full bg-gold text-navy font-bold text-xs flex items-center justify-center shadow-sm">
+                        <CountUpNumber target={idx + 1} padZero={2} />
+                      </span>
+                      <h3 className="text-sm sm:text-base font-bold text-navy leading-snug">
+                        {st.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                        {st.description}
+                      </p>
+                    </div>
+                  </TiltCard>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
 
+      {/* Pembatas Gradient Lembut Cara Kerja -> Fitur */}
+      <div
+        className="h-8 bg-gradient-to-b from-surface to-ivory pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* 3. Fitur Utama (#fitur) */}
       <section
         id="fitur"
-        className="py-16 sm:py-20 px-4 sm:px-8 lg:px-12 max-w-content mx-auto w-full space-y-10"
+        ref={fiturReveal.ref}
+        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 max-w-content mx-auto w-full"
       >
-        <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-          <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
-            Fitur Utama
-          </span>
-          <h2 className="text-2xl sm:text-3xl font-bold text-navy">
-            Fitur yang Mendukung Keputusan Investor
-          </h2>
-          <p className="text-xs sm:text-sm text-ink-muted">
-            Dirancang untuk menghadirkan transparansi informasi, pencocokan profil risiko, serta pemantauan proses pengalihan.
-          </p>
-        </div>
+        <div
+          className={`space-y-10 landing-reveal ${fiturReveal.isVisible ? 'is-visible' : ''
+            }`}
+        >
+          <div className="text-center space-y-2.5 max-w-2xl mx-auto">
+            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
+              Fitur Utama
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
+              Fitur yang Mendukung Keputusan Investor
+            </h2>
+            <p className="text-xs sm:text-sm text-ink-muted">
+              Dirancang untuk menghadirkan transparansi informasi, pencocokan profil risiko, serta pemantauan proses pengalihan.
+            </p>
+          </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {features.map((feat, idx) => {
-            const Icon = feat.icon;
-            return (
-              <Card
-                key={idx}
-                padding="md"
-                className="space-y-3 hover:border-navy/35 transition-all"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <div className="w-10 h-10 rounded-md bg-navy text-gold flex items-center justify-center flex-shrink-0">
-                    <Icon className="w-5 h-5" />
-                  </div>
-                  <span className="text-xs font-semibold text-ink-muted">
-                    0{idx + 1}
-                  </span>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {features.map((feat, idx) => {
+              const Icon = feat.icon;
+              return (
+                <div
+                  key={idx}
+                  className={`landing-reveal h-full ${fiturReveal.isVisible ? 'is-visible' : ''
+                    }`}
+                  style={{ transitionDelay: `${idx * 90}ms` }}
+                >
+                  <TiltCard className="h-full rounded-lg bg-surface border border-border">
+                    <div className="p-5 sm:p-6 space-y-3 h-full">
+                      <div className="flex items-center justify-between gap-2">
+                        <div className="landing-card-icon w-10 h-10 rounded-md bg-navy text-gold flex items-center justify-center flex-shrink-0">
+                          <Icon className="w-5 h-5" />
+                        </div>
+                        <span className="text-xs font-semibold text-ink-muted">
+                          <CountUpNumber target={idx + 1} padZero={2} />
+                        </span>
+                      </div>
+                      <h3 className="text-sm sm:text-base font-bold text-navy leading-snug">
+                        {feat.title}
+                      </h3>
+                      <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                        {feat.description}
+                      </p>
+                    </div>
+                  </TiltCard>
                 </div>
-                <h3 className="text-sm sm:text-base font-bold text-navy leading-snug">
-                  {feat.title}
-                </h3>
-                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                  {feat.description}
-                </p>
-              </Card>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </section>
+
+      {/* Pembatas Gradient Lembut Fitur -> FAQ */}
+      <div
+        className="h-8 bg-gradient-to-b from-ivory to-surface pointer-events-none"
+        aria-hidden="true"
+      />
 
       {/* 4. FAQ (#faq) */}
       <section
         id="faq"
-        className="py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-surface border-t border-border"
+        ref={faqReveal.ref}
+        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-surface"
       >
-        <div className="max-w-3xl mx-auto space-y-8">
+        <div
+          className={`max-w-3xl mx-auto space-y-8 landing-reveal ${faqReveal.isVisible ? 'is-visible' : ''
+            }`}
+        >
           <div className="text-center space-y-2.5">
             <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
               FAQ
@@ -691,16 +894,26 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
 
-          <Accordion defaultOpenId="faq-1" items={faqItems} />
+          <LandingAccordion defaultOpenId="faq-1" items={faqItems} />
         </div>
       </section>
+
+      {/* Pembatas Gradient Lembut FAQ -> About Us */}
+      <div
+        className="h-8 bg-gradient-to-b from-surface to-ivory pointer-events-none"
+        aria-hidden="true"
+      />
 
       {/* 5. About Us (#about-us) */}
       <section
         id="about-us"
-        className="py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-ivory border-t border-border"
+        ref={aboutReveal.ref}
+        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-ivory"
       >
-        <div className="max-w-content mx-auto space-y-10">
+        <div
+          className={`max-w-content mx-auto space-y-10 landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
+            }`}
+        >
           <div className="text-center space-y-2.5 max-w-2xl mx-auto">
             <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
               About Us
@@ -715,29 +928,49 @@ export const LandingPage: React.FC = () => {
 
           {/* Visi & Misi */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-            <Card variant="navy" padding="md" className="space-y-2">
-              <span className="text-xs font-bold text-gold uppercase tracking-wider block">
-                Visi
-              </span>
-              <h3 className="text-base sm:text-lg font-bold text-white">
-                Likuiditas Investasi yang Terstruktur dan Terbuka
-              </h3>
-              <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                Menjadi platform perantara pengalihan posisi investasi yang andal, transparan, dan terintegrasi untuk memperluas akses likuiditas bagi investor P2P Lending dan SCF.
-              </p>
-            </Card>
+            <div
+              className={`landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
+                }`}
+              style={{ transitionDelay: '80ms' }}
+            >
+              <Card
+                variant="navy"
+                padding="md"
+                className="space-y-2 h-full landing-card-depth"
+              >
+                <span className="text-xs font-bold text-gold uppercase tracking-wider block">
+                  Visi
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-white">
+                  Likuiditas Investasi yang Terstruktur dan Terbuka
+                </h3>
+                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                  Menjadi platform perantara pengalihan posisi investasi yang andal, transparan, dan terintegrasi untuk memperluas akses likuiditas bagi investor P2P Lending dan SCF.
+                </p>
+              </Card>
+            </div>
 
-            <Card variant="surface" padding="md" className="space-y-2">
-              <span className="inline-block px-2.5 py-0.5 rounded bg-navy text-gold text-[11px] font-semibold">
-                Misi
-              </span>
-              <h3 className="text-base sm:text-lg font-bold text-navy">
-                Standardisasi Informasi & Kepatuhan Mitra
-              </h3>
-              <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                Menyajikan informasi posisi investasi secara terstandardisasi, menyediakan mekanisme pemeriksaan kelayakan awal bersama platform mitra, dan mendampingi proses negosiasi hingga penyelesaian secara tertib.
-              </p>
-            </Card>
+            <div
+              className={`landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
+                }`}
+              style={{ transitionDelay: '180ms' }}
+            >
+              <Card
+                variant="surface"
+                padding="md"
+                className="space-y-2 h-full landing-card-depth"
+              >
+                <span className="inline-block px-2.5 py-0.5 rounded bg-navy text-gold text-[11px] font-semibold">
+                  Misi
+                </span>
+                <h3 className="text-base sm:text-lg font-bold text-navy">
+                  Standardisasi Informasi & Kepatuhan Mitra
+                </h3>
+                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                  Menyajikan informasi posisi investasi secara terstandardisasi, menyediakan mekanisme pemeriksaan kelayakan awal bersama platform mitra, dan mendampingi proses negosiasi hingga penyelesaian secara tertib.
+                </p>
+              </Card>
+            </div>
           </div>
 
           {/* Daftar Tim EXIT */}
@@ -747,36 +980,51 @@ export const LandingPage: React.FC = () => {
             </h3>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
-              {teamMembers.map((member) => (
-                <Card
+              {teamMembers.map((member, idx) => (
+                <div
                   key={member.name}
-                  padding="sm"
-                  className="flex sm:flex-col items-center sm:text-center gap-3.5 sm:gap-3"
+                  className={`landing-reveal h-full ${aboutReveal.isVisible ? 'is-visible' : ''
+                    }`}
+                  style={{ transitionDelay: `${idx * 90}ms` }}
                 >
-                  <div className="w-11 h-11 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center flex-shrink-0 border border-gold/40">
-                    {member.initials}
-                  </div>
-                  <div className="space-y-1 min-w-0">
-                    <p className="text-sm font-bold text-navy leading-snug">
-                      {member.name}
-                    </p>
-                    <span className="inline-block px-2.5 py-0.5 rounded-md bg-gold/20 text-navy text-[11px] font-semibold border border-gold/40">
-                      {member.role}
-                    </span>
-                  </div>
-                </Card>
+                  <TiltCard className="h-full rounded-lg bg-surface border border-border">
+                    <div className="p-4 flex sm:flex-col items-center sm:text-center gap-3.5 sm:gap-3 h-full">
+                      <div className="landing-card-icon w-11 h-11 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center flex-shrink-0 border border-gold/40">
+                        {member.initials}
+                      </div>
+                      <div className="space-y-1 min-w-0">
+                        <p className="text-sm font-bold text-navy leading-snug">
+                          {member.name}
+                        </p>
+                        <span className="inline-block px-2.5 py-0.5 rounded-md bg-gold/20 text-navy text-[11px] font-semibold border border-gold/40">
+                          {member.role}
+                        </span>
+                      </div>
+                    </div>
+                  </TiltCard>
+                </div>
               ))}
             </div>
           </div>
         </div>
       </section>
 
+      {/* Pembatas Gradient Lembut About Us -> Kebijakan Privasi */}
+      <div
+        className="h-8 bg-gradient-to-b from-ivory to-surface pointer-events-none"
+        aria-hidden="true"
+      />
+
       {/* 6. Kebijakan Privasi (#kebijakan-privasi) */}
       <section
         id="kebijakan-privasi"
-        className="py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-surface border-t border-border"
+        ref={privasiReveal.ref}
+        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-surface"
       >
-        <div className="max-w-4xl mx-auto space-y-8">
+        <div
+          className={`max-w-4xl mx-auto space-y-8 landing-reveal ${privasiReveal.isVisible ? 'is-visible' : ''
+            }`}
+        >
           <div className="text-center space-y-3">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
               <Lock className="w-3.5 h-3.5" />
@@ -786,7 +1034,8 @@ export const LandingPage: React.FC = () => {
               KEBIJAKAN PRIVASI
             </h2>
             <p className="text-xs sm:text-sm font-semibold text-navy">
-              EXIT – EARLY INVESTMENT TAKE OVER · <span className="italic">Your Investment, Your Exit.</span>
+              EXIT – EARLY INVESTMENT TAKE OVER ·{' '}
+              <span className="italic">Your Investment, Your Exit.</span>
             </p>
             <p className="text-xs font-medium text-ink-muted">
               Tanggal Berlaku: 1 Desember 2026
@@ -796,10 +1045,10 @@ export const LandingPage: React.FC = () => {
             </p>
           </div>
 
-          <Accordion defaultOpenId="priv-1" items={privacyItems} />
+          <LandingAccordion defaultOpenId="priv-1" items={privacyItems} />
 
           {/* Penutup Kebijakan Privasi */}
-          <Card variant="ivory" padding="md" className="text-center space-y-2">
+          <Card variant="ivory" padding="md" className="text-center space-y-2 landing-card-depth">
             <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-navy">
               <Mail className="w-4 h-4 text-navy flex-shrink-0" />
               <span>Kontak Privasi Resmi: [EMAIL KONTAK PRIVASI]</span>

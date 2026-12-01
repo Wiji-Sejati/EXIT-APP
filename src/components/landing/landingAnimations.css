@@ -1,0 +1,262 @@
+/* Animasi & efek kedalaman khusus Landing Page EXIT
+   Hanya memakai palet navy (#081F3B), ivory (#F8F5EF), dan gold (#D4A657 / #F4E8D2). */
+
+@keyframes exitHeroFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes exitGoldShimmer {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes exitGentleFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes exitSvgDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-10px, -6px, 0) scale(1.015);
+  }
+}
+
+@keyframes exitParticleFloat {
+  0%,
+  100% {
+    opacity: 0.22;
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    opacity: 0.45;
+    transform: translate3d(6px, -14px, 0);
+  }
+}
+
+/* Stagger masuk Hero */
+.landing-hero-enter {
+  opacity: 0;
+  animation: exitHeroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.landing-hero-delay-1 {
+  animation-delay: 60ms;
+}
+.landing-hero-delay-2 {
+  animation-delay: 150ms;
+}
+.landing-hero-delay-3 {
+  animation-delay: 250ms;
+}
+.landing-hero-delay-4 {
+  animation-delay: 340ms;
+}
+.landing-hero-delay-5 {
+  animation-delay: 420ms;
+}
+
+/* Shimmer emas halus pada teks hero */
+.landing-gold-shimmer {
+  background: linear-gradient(90deg, #d4a657 0%, #f4e8d2 45%, #d4a657 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: exitGoldShimmer 6.5s ease-in-out infinite;
+}
+
+/* Kartu melayang pelan di hero */
+.landing-hero-float {
+  animation: exitGentleFloat 6s ease-in-out infinite;
+  box-shadow:
+    0 12px 32px rgba(5, 20, 39, 0.45),
+    0 0 24px rgba(212, 166, 87, 0.14);
+}
+
+/* Kurva & partikel latar Hero */
+.landing-svg-drift {
+  animation: exitSvgDrift 15s ease-in-out infinite;
+  will-change: transform;
+}
+
+.landing-particle {
+  position: absolute;
+  border-radius: 9999px;
+  background-color: #d4a657;
+  pointer-events: none;
+  animation: exitParticleFloat 7s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Scroll reveal section & item */
+.landing-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.landing-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Garis penghubung antar langkah Cara Kerja */
+.landing-connector-line {
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.is-visible .landing-connector-line {
+  transform: scaleX(1);
+}
+
+/* Efek timbul layered shadow + hover naik pada kartu */
+.landing-card-depth {
+  box-shadow:
+    0 2px 6px rgba(8, 31, 59, 0.05),
+    0 8px 20px rgba(8, 31, 59, 0.06);
+  transition:
+    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 300ms ease-out;
+}
+
+@media (hover: hover) {
+  .landing-card-depth:hover {
+    transform: translate3d(0, -5px, 0);
+    border-color: rgba(212, 166, 87, 0.6);
+    box-shadow:
+      0 6px 14px rgba(8, 31, 59, 0.08),
+      0 18px 34px rgba(8, 31, 59, 0.11),
+      0 0 0 1px rgba(212, 166, 87, 0.2);
+  }
+
+  .landing-card-depth:hover .landing-card-icon {
+    transform: scale(1.08) rotate(4deg);
+  }
+}
+
+.landing-card-icon {
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Garis bawah emas Navbar (hover & active) */
+.landing-nav-item {
+  position: relative;
+  padding-bottom: 4px;
+}
+
+.landing-nav-item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  border-radius: 9999px;
+  background-color: #d4a657;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-nav-item:hover::after,
+.landing-nav-item.is-active::after {
+  transform: scaleX(1);
+}
+
+/* Accordion transisi tinggi halus */
+.landing-accordion-body {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 340ms cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 280ms ease-out;
+}
+
+.landing-accordion-body.is-open {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.landing-accordion-inner {
+  overflow: hidden;
+}
+
+/* Nonaktifkan partikel & efek parallax berat pada layar HP (< 768px) */
+@media (max-width: 767px) {
+  .landing-particle,
+  .landing-svg-drift {
+    animation: none;
+  }
+
+  .landing-particle {
+    display: none;
+  }
+
+  .landing-hero-float {
+    animation: none;
+  }
+}
+
+/* Hormati prefers-reduced-motion: matikan semua animasi */
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero-enter,
+  .landing-gold-shimmer,
+  .landing-hero-float,
+  .landing-svg-drift,
+  .landing-particle {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .landing-gold-shimmer {
+    background: none;
+    color: #d4a657;
+  }
+
+  .landing-reveal,
+  .landing-connector-line,
+  .landing-card-depth,
+  .landing-card-icon,
+  .landing-nav-item::after,
+  .landing-accordion-body {
+    transition: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .landing-connector-line {
+    transform: scaleX(1) !important;
+  }
+}
