@@ -1,14 +1,20 @@
-/* Animasi & efek kedalaman khusus Landing Page EXIT
-   Hanya memakai palet navy (#081F3B), ivory (#F8F5EF), dan gold (#D4A657 / #F4E8D2). */
+/* Animasi, efek kedalaman, dan optimasi ketajaman teks khusus Landing Page EXIT.
+   Hanya memakai palet navy (#081F3B), ivory (#F8F5EF), surface (#FFFFFF), dan gold (#D4A657 / #F4E8D2). */
+
+.landing-root {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
 
 @keyframes exitHeroFadeUp {
   0% {
     opacity: 0;
-    transform: translate3d(0, 16px, 0);
+    transform: translateY(16px);
   }
   100% {
     opacity: 1;
-    transform: translate3d(0, 0, 0);
+    transform: none;
   }
 }
 
@@ -24,59 +30,156 @@
   }
 }
 
-@keyframes exitGentleFloat {
-  0%,
-  100% {
-    transform: translate3d(0, 0px, 0);
-  }
-  50% {
-    transform: translate3d(0, -6px, 0);
-  }
-}
-
 @keyframes exitSvgDrift {
   0%,
   100% {
-    transform: translate3d(0, 0, 0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
   50% {
-    transform: translate3d(-10px, -6px, 0) scale(1.015);
+    transform: translate3d(-12px, -8px, 0);
+  }
+}
+
+@keyframes exitGlowDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.16;
+  }
+  50% {
+    transform: translate3d(28px, -18px, 0) scale(1.08);
+    opacity: 0.24;
+  }
+}
+
+@keyframes exitGridScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 40px, 0);
   }
 }
 
 @keyframes exitParticleFloat {
   0%,
   100% {
-    opacity: 0.22;
+    opacity: 0.18;
     transform: translate3d(0, 0, 0);
   }
   50% {
-    opacity: 0.45;
+    opacity: 0.42;
     transform: translate3d(6px, -14px, 0);
   }
 }
 
-/* Stagger masuk Hero */
+@keyframes exitFlowDash {
+  0% {
+    transform: translateX(-12%);
+    opacity: 0.12;
+  }
+  50% {
+    opacity: 0.25;
+  }
+  100% {
+    transform: translateX(12%);
+    opacity: 0.12;
+  }
+}
+
+@keyframes exitFlowDot {
+  0% {
+    transform: translateX(0%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.8;
+  }
+  85% {
+    opacity: 0.8;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes exitSlowSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes exitSlowOrbitFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg);
+  }
+  50% {
+    transform: translate3d(10px, -12px, 0) rotate(18deg);
+  }
+}
+
+@keyframes exitDotPulse {
+  0%,
+  100% {
+    opacity: 0.1;
+  }
+  50% {
+    opacity: 0.22;
+  }
+}
+
+@keyframes exitWaveDrift {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(-3%);
+  }
+}
+
+@keyframes exitBeamVertical {
+  0% {
+    transform: translateY(-40%);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.22;
+  }
+  75% {
+    opacity: 0.22;
+  }
+  100% {
+    transform: translateY(110%);
+    opacity: 0;
+  }
+}
+
+/* Stagger masuk Hero - berakhir dengan transform: none agar teks tajam */
 .landing-hero-enter {
   opacity: 0;
-  animation: exitHeroFadeUp 580ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
-  will-change: transform, opacity;
+  animation: exitHeroFadeUp 560ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .landing-hero-delay-1 {
   animation-delay: 60ms;
 }
 .landing-hero-delay-2 {
-  animation-delay: 150ms;
+  animation-delay: 140ms;
 }
 .landing-hero-delay-3 {
-  animation-delay: 250ms;
+  animation-delay: 220ms;
 }
 .landing-hero-delay-4 {
-  animation-delay: 340ms;
+  animation-delay: 300ms;
 }
 .landing-hero-delay-5 {
-  animation-delay: 420ms;
+  animation-delay: 380ms;
 }
 
 /* Shimmer emas halus pada teks hero */
@@ -89,18 +192,17 @@
   animation: exitGoldShimmer 6.5s ease-in-out infinite;
 }
 
-/* Kartu melayang pelan di hero */
-.landing-hero-float {
-  animation: exitGentleFloat 6s ease-in-out infinite;
-  box-shadow:
-    0 12px 32px rgba(5, 20, 39, 0.45),
-    0 0 24px rgba(212, 166, 87, 0.14);
+/* Latar animasi section (semua di belakang konten dengan pointer-events: none) */
+.landing-svg-drift {
+  animation: exitSvgDrift 16s ease-in-out infinite;
 }
 
-/* Kurva & partikel latar Hero */
-.landing-svg-drift {
-  animation: exitSvgDrift 15s ease-in-out infinite;
-  will-change: transform;
+.landing-glow-drift {
+  animation: exitGlowDrift 14s ease-in-out infinite;
+}
+
+.landing-grid-drift {
+  animation: exitGridScroll 18s linear infinite;
 }
 
 .landing-particle {
@@ -109,22 +211,48 @@
   background-color: #d4a657;
   pointer-events: none;
   animation: exitParticleFloat 7s ease-in-out infinite;
-  will-change: transform, opacity;
 }
 
-/* Scroll reveal section & item */
+.landing-flow-line {
+  animation: exitFlowDash 9s ease-in-out infinite;
+}
+
+.landing-flow-dot-track {
+  animation: exitFlowDot 7s linear infinite;
+}
+
+.landing-geo-spin {
+  animation: exitSlowSpin 48s linear infinite;
+}
+
+.landing-geo-float {
+  animation: exitSlowOrbitFloat 16s ease-in-out infinite;
+}
+
+.landing-dot-pulse {
+  animation: exitDotPulse 6s ease-in-out infinite;
+}
+
+.landing-wave-drift {
+  animation: exitWaveDrift 12s ease-in-out infinite;
+}
+
+.landing-beam-vertical {
+  animation: exitBeamVertical 8s ease-in-out infinite;
+}
+
+/* Scroll reveal section & item: berakhir di transform: none (teks tidak di-rasterisasi) */
 .landing-reveal {
   opacity: 0;
-  transform: translate3d(0, 18px, 0);
+  transform: translateY(16px);
   transition:
-    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
-  will-change: transform, opacity;
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .landing-reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0);
+  transform: none;
 }
 
 /* Garis penghubung antar langkah Cara Kerja */
@@ -138,34 +266,24 @@
   transform: scaleX(1);
 }
 
-/* Efek timbul layered shadow + hover naik pada kartu */
-.landing-card-depth {
-  box-shadow:
-    0 2px 6px rgba(8, 31, 59, 0.05),
-    0 8px 20px rgba(8, 31, 59, 0.06);
+/* Efek angka langkah menyala saat masuk viewport */
+.landing-step-badge {
   transition:
-    transform 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    box-shadow 350ms cubic-bezier(0.22, 1, 0.36, 1),
-    border-color 300ms ease-out;
+    box-shadow 480ms ease-out,
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-@media (hover: hover) {
-  .landing-card-depth:hover {
-    transform: translate3d(0, -5px, 0);
-    border-color: rgba(212, 166, 87, 0.6);
-    box-shadow:
-      0 6px 14px rgba(8, 31, 59, 0.08),
-      0 18px 34px rgba(8, 31, 59, 0.11),
-      0 0 0 1px rgba(212, 166, 87, 0.2);
-  }
-
-  .landing-card-depth:hover .landing-card-icon {
-    transform: scale(1.08) rotate(4deg);
-  }
+.is-visible .landing-step-badge {
+  box-shadow: 0 0 0 4px rgba(212, 166, 87, 0.22), 0 4px 12px rgba(212, 166, 87, 0.3);
 }
 
+/* Ikon micro-animation tanpa menggeser lapisan teks */
 .landing-card-icon {
-  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 300ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-tilt-wrapper:hover .landing-card-icon {
+  transform: scale(1.08) rotate(4deg);
 }
 
 /* Garis bawah emas Navbar (hover & active) */
@@ -193,7 +311,7 @@
   transform: scaleX(1);
 }
 
-/* Accordion transisi tinggi halus */
+/* Accordion FAQ transisi tinggi halus */
 .landing-accordion-body {
   display: grid;
   grid-template-rows: 0fr;
@@ -212,19 +330,24 @@
   overflow: hidden;
 }
 
-/* Nonaktifkan partikel & efek parallax berat pada layar HP (< 768px) */
+/* Di HP (< 768px): kurangi elemen & matikan animasi latar berat */
 @media (max-width: 767px) {
   .landing-particle,
-  .landing-svg-drift {
+  .landing-svg-drift,
+  .landing-glow-drift,
+  .landing-grid-drift,
+  .landing-flow-line,
+  .landing-flow-dot-track,
+  .landing-geo-spin,
+  .landing-geo-float,
+  .landing-wave-drift,
+  .landing-beam-vertical {
     animation: none;
   }
 
-  .landing-particle {
+  .landing-particle,
+  .landing-heavy-mobile-hide {
     display: none;
-  }
-
-  .landing-hero-float {
-    animation: none;
   }
 }
 
@@ -232,9 +355,17 @@
 @media (prefers-reduced-motion: reduce) {
   .landing-hero-enter,
   .landing-gold-shimmer,
-  .landing-hero-float,
   .landing-svg-drift,
-  .landing-particle {
+  .landing-glow-drift,
+  .landing-grid-drift,
+  .landing-particle,
+  .landing-flow-line,
+  .landing-flow-dot-track,
+  .landing-geo-spin,
+  .landing-geo-float,
+  .landing-dot-pulse,
+  .landing-wave-drift,
+  .landing-beam-vertical {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
@@ -247,7 +378,7 @@
 
   .landing-reveal,
   .landing-connector-line,
-  .landing-card-depth,
+  .landing-step-badge,
   .landing-card-icon,
   .landing-nav-item::after,
   .landing-accordion-body {

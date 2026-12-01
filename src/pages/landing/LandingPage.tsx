@@ -8,13 +8,10 @@ import {
   Activity,
   CheckCircle2,
   Users,
-  Lock,
-  Mail,
   Menu,
   X,
 } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
-import { Card } from '@/components/ui/Card';
 import { AccordionItem } from '@/components/ui/Accordion';
 import '@/components/landing/landingAnimations.css';
 import {
@@ -27,6 +24,8 @@ import {
 import { LandingAccordion } from '@/components/landing/LandingAccordion';
 import { CountUpNumber } from '@/components/landing/CountUpNumber';
 import { TiltCard } from '@/components/landing/TiltCard';
+import { SectionBackground } from '@/components/landing/SectionBackground';
+import { PrivacyPolicySection } from '@/components/landing/PrivacyPolicySection';
 import { Hero3DErrorBoundary } from '@/components/landing/Hero3DErrorBoundary';
 
 const Hero3D = React.lazy(() => import('@/components/landing/Hero3D'));
@@ -61,7 +60,6 @@ export const LandingPage: React.FC = () => {
   const fiturReveal = useScrollRevealOnce<HTMLElement>(0.12);
   const faqReveal = useScrollRevealOnce<HTMLElement>(0.12);
   const aboutReveal = useScrollRevealOnce<HTMLElement>(0.12);
-  const privasiReveal = useScrollRevealOnce<HTMLElement>(0.12);
 
   const scrollToSection = (id: string) => {
     setMobileMenuOpen(false);
@@ -219,248 +217,8 @@ export const LandingPage: React.FC = () => {
     { name: 'Fikri Fadhilah', role: 'QA / Tester', initials: 'FF' },
   ];
 
-  const privacyItems: AccordionItem[] = [
-    {
-      id: 'priv-1',
-      title: '1. Pendahuluan',
-      content: (
-        <div className="space-y-2.5 leading-relaxed">
-          <p>
-            EXIT (Early Investment Take Over) merupakan platform yang memfasilitasi proses pengalihan posisi investasi antara investor yang ingin mengalihkan kepemilikan investasinya sebelum jatuh tempo dengan investor lain yang berminat mengambil alih posisi tersebut.
-          </p>
-          <p>
-            EXIT berkomitmen untuk menjaga kerahasiaan, keamanan, dan perlindungan data pribadi seluruh pengguna. Kebijakan Privasi ini menjelaskan bagaimana EXIT mengumpulkan, menggunakan, menyimpan, mengelola, dan melindungi informasi pribadi pengguna selama menggunakan layanan platform.
-          </p>
-          <p>
-            Dengan melakukan registrasi dan menggunakan layanan EXIT, pengguna dianggap telah membaca dan memahami ketentuan dalam Kebijakan Privasi ini.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-2',
-      title: '2. Informasi yang Dikumpulkan',
-      content: (
-        <div className="space-y-3 leading-relaxed">
-          <p>Dalam menyediakan layanan, EXIT dapat mengumpulkan beberapa jenis informasi berikut:</p>
-
-          <div>
-            <p className="font-semibold text-navy">a. Informasi Identitas</p>
-            <ul className="list-disc pl-5 mt-1 space-y-0.5">
-              <li>Nama lengkap sesuai identitas resmi.</li>
-              <li>Nomor Induk Kependudukan (NIK).</li>
-              <li>Foto kartu identitas.</li>
-              <li>Foto diri untuk keperluan verifikasi identitas.</li>
-              <li>Tanggal lahir dan alamat sesuai kebutuhan verifikasi.</li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-semibold text-navy">b. Informasi Kontak</p>
-            <ul className="list-disc pl-5 mt-1 space-y-0.5">
-              <li>Alamat email aktif.</li>
-              <li>Nomor telepon yang terdaftar.</li>
-              <li>Informasi verifikasi akun.</li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-semibold text-navy">c. Informasi Rekening dan Transaksi</p>
-            <ul className="list-disc pl-5 mt-1 space-y-0.5">
-              <li>Nama pemilik rekening.</li>
-              <li>Nomor rekening bank.</li>
-              <li>Nama bank.</li>
-              <li>Riwayat transaksi yang dilakukan melalui platform.</li>
-              <li>Informasi penawaran dan permintaan pengambilalihan posisi investasi.</li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-semibold text-navy">d. Informasi Investasi</p>
-            <ul className="list-disc pl-5 mt-1 space-y-0.5">
-              <li>Jenis instrumen investasi.</li>
-              <li>Nilai posisi investasi.</li>
-              <li>Sisa jangka waktu investasi.</li>
-              <li>Status pembayaran atau pengembalian dana.</li>
-              <li>Informasi risiko dan riwayat investasi.</li>
-              <li>Dokumen pendukung kepemilikan posisi investasi.</li>
-            </ul>
-          </div>
-
-          <div>
-            <p className="font-semibold text-navy">e. Informasi Aktivitas Pengguna</p>
-            <p className="mt-1">
-              EXIT dapat mengumpulkan informasi aktivitas pengguna, seperti waktu akses, riwayat penggunaan fitur, perangkat yang digunakan, serta aktivitas lain yang berkaitan dengan keamanan dan peningkatan layanan.
-            </p>
-          </div>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-3',
-      title: '3. Tujuan Penggunaan Informasi',
-      content: (
-        <div className="space-y-2 leading-relaxed">
-          <p>Informasi pribadi pengguna dikumpulkan dan digunakan untuk:</p>
-          <ol className="list-decimal pl-5 space-y-1">
-            <li>Melakukan proses pendaftaran dan verifikasi identitas pengguna.</li>
-            <li>Memastikan keabsahan kepemilikan posisi investasi yang ditawarkan.</li>
-            <li>Memfasilitasi proses pencarian dan pencocokan antara investor penjual dan investor pembeli.</li>
-            <li>Mendukung proses pengajuan, pemeriksaan, negosiasi, dan pengalihan posisi investasi.</li>
-            <li>Melakukan penilaian kesesuaian profil risiko investor.</li>
-            <li>Menyediakan informasi terkait status penawaran dan permintaan pengambilalihan.</li>
-            <li>Mencegah aktivitas penipuan, penyalahgunaan akun, dan transaksi yang mencurigakan.</li>
-            <li>Memenuhi kewajiban hukum dan ketentuan regulator yang berlaku.</li>
-            <li>Meningkatkan kualitas, keamanan, dan kinerja layanan EXIT.</li>
-          </ol>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-4',
-      title: '4. Penggunaan dan Pembagian Informasi',
-      content: (
-        <div className="space-y-2.5 leading-relaxed">
-          <p>
-            EXIT menjaga agar informasi pribadi pengguna tidak digunakan atau dibagikan secara sembarangan.
-          </p>
-          <p>
-            Informasi tertentu dapat diberikan kepada pihak yang berkepentingan apabila diperlukan untuk mendukung proses pengalihan posisi investasi, antara lain:
-          </p>
-          <ul className="list-disc pl-5 space-y-1">
-            <li>
-              <strong className="text-navy">Investor pembeli:</strong> memperoleh informasi investasi yang relevan untuk mempertimbangkan pengambilalihan posisi, tanpa otomatis mendapatkan seluruh data pribadi investor penjual.
-            </li>
-            <li>
-              <strong className="text-navy">Investor penjual:</strong> memperoleh informasi yang diperlukan untuk mengetahui dan mempertimbangkan calon investor pembeli.
-            </li>
-            <li>
-              <strong className="text-navy">Mitra penyelenggara investasi:</strong> informasi terkait posisi investasi dapat diverifikasi kepada penyelenggara asal, sesuai kewenangan dan persetujuan yang diperlukan.
-            </li>
-            <li>
-              <strong className="text-navy">Penyedia layanan pendukung:</strong> informasi dapat diproses oleh pihak ketiga yang membantu penyediaan layanan, seperti penyedia verifikasi identitas dan keamanan sistem.
-            </li>
-            <li>
-              <strong className="text-navy">Pihak berwenang:</strong> informasi dapat diberikan apabila diwajibkan oleh peraturan perundang-undangan atau permintaan resmi dari otoritas yang berwenang.
-            </li>
-          </ul>
-          <p className="font-semibold text-navy">
-            EXIT tidak memperjualbelikan data pribadi pengguna kepada pihak lain.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-5',
-      title: '5. Perlindungan dan Keamanan Data',
-      content: (
-        <div className="space-y-2.5 leading-relaxed">
-          <p>
-            EXIT menerapkan langkah-langkah pengamanan untuk melindungi informasi pengguna dari akses tanpa izin, kehilangan, perubahan, pengungkapan, maupun penyalahgunaan.
-          </p>
-          <p>Langkah perlindungan tersebut dapat mencakup:</p>
-          <ol className="list-decimal pl-5 space-y-1">
-            <li>Pembatasan akses informasi berdasarkan kewenangan masing-masing pihak.</li>
-            <li>Pengamanan proses autentikasi dan verifikasi akun.</li>
-            <li>Perlindungan data selama proses penyimpanan dan pertukaran informasi.</li>
-            <li>Pemantauan aktivitas yang berpotensi mengganggu keamanan sistem.</li>
-            <li>Evaluasi dan peningkatan sistem keamanan secara berkala.</li>
-          </ol>
-          <p>
-            Meskipun demikian, tidak ada sistem elektronik yang sepenuhnya bebas dari risiko keamanan. EXIT berupaya melakukan penanganan yang diperlukan apabila terjadi insiden keamanan data sesuai ketentuan yang berlaku.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-6',
-      title: '6. Penyimpanan dan Penghapusan Data',
-      content: (
-        <div className="space-y-2 leading-relaxed">
-          <p>
-            Informasi pribadi pengguna disimpan selama diperlukan untuk memenuhi tujuan pengumpulan data, mendukung aktivitas layanan, menyelesaikan proses transaksi, serta memenuhi kewajiban penyimpanan berdasarkan peraturan yang berlaku.
-          </p>
-          <p>
-            Pengguna dapat mengajukan permintaan penghapusan atau penghentian pemrosesan data pribadi melalui saluran komunikasi resmi EXIT.
-          </p>
-          <p>
-            Permintaan tersebut akan ditinjau dengan mempertimbangkan kewajiban hukum, kepentingan penyelesaian transaksi, dan ketentuan penyimpanan dokumen yang berlaku.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-7',
-      title: '7. Hak Pengguna atas Data Pribadi',
-      content: (
-        <div className="space-y-2 leading-relaxed">
-          <p>Setiap pengguna memiliki hak untuk:</p>
-          <ol className="list-decimal pl-5 space-y-1">
-            <li>Memperoleh informasi mengenai pemrosesan data pribadinya.</li>
-            <li>Mengakses dan mendapatkan salinan data pribadi sesuai ketentuan.</li>
-            <li>Memperbaiki atau memperbarui informasi yang tidak akurat.</li>
-            <li>Meminta penghentian pemrosesan data dalam kondisi yang diperbolehkan.</li>
-            <li>Meminta penghapusan atau pemusnahan data sesuai ketentuan hukum.</li>
-            <li>Menarik persetujuan atas pemrosesan data yang didasarkan pada persetujuan.</li>
-            <li>Mengajukan keberatan terhadap pemrosesan data pribadi dalam kondisi yang diperbolehkan.</li>
-            <li>Mengajukan pengaduan apabila terdapat dugaan pelanggaran perlindungan data pribadi.</li>
-          </ol>
-          <p>
-            Pelaksanaan hak-hak tersebut tetap memperhatikan kewajiban hukum dan ketentuan yang berlaku.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-8',
-      title: '8. Cookies dan Teknologi Pelacakan',
-      content: (
-        <div className="space-y-2 leading-relaxed">
-          <p>
-            EXIT dapat menggunakan cookies atau teknologi serupa untuk mendukung fungsi platform, menjaga keamanan sesi pengguna, memahami aktivitas penggunaan, serta meningkatkan pengalaman pengguna.
-          </p>
-          <p>
-            Pengguna dapat mengatur penggunaan cookies melalui pengaturan browser masing-masing. Namun, pembatasan cookies tertentu dapat memengaruhi fungsi layanan.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-9',
-      title: '9. Perubahan Kebijakan Privasi',
-      content: (
-        <div className="space-y-2 leading-relaxed">
-          <p>
-            EXIT dapat melakukan perubahan atau pembaruan terhadap Kebijakan Privasi ini apabila terdapat penyesuaian layanan, perkembangan teknologi, atau perubahan ketentuan peraturan perundang-undangan.
-          </p>
-          <p>
-            Setiap perubahan material akan diinformasikan melalui platform EXIT atau saluran komunikasi resmi lainnya.
-          </p>
-          <p>
-            Pengguna disarankan untuk membaca Kebijakan Privasi secara berkala agar mengetahui ketentuan terbaru.
-          </p>
-        </div>
-      ),
-    },
-    {
-      id: 'priv-10',
-      title: '10. Kontak dan Pengaduan',
-      content: (
-        <div className="space-y-2.5 leading-relaxed">
-          <p>
-            Apabila pengguna memiliki pertanyaan, permintaan, atau pengaduan terkait pengelolaan data pribadi, pengguna dapat menghubungi EXIT melalui saluran komunikasi resmi yang tersedia pada platform atau melalui email:{' '}
-            <span className="font-semibold text-navy">[EMAIL KONTAK PRIVASI]</span>.
-          </p>
-          <p>
-            EXIT akan meninjau dan menindaklanjuti setiap permintaan sesuai prosedur dan ketentuan yang berlaku.
-          </p>
-        </div>
-      ),
-    },
-  ];
-
   return (
-    <div className="min-h-screen bg-ivory text-ink flex flex-col font-sans overflow-x-hidden">
+    <div className="landing-root min-h-screen bg-ivory text-ink flex flex-col font-sans overflow-x-hidden">
       {/* Sticky Top Navbar dengan blur & bayangan saat scroll + garis emas active */}
       <header
         className={`h-topbar sticky top-0 z-40 px-4 sm:px-8 lg:px-12 flex items-center justify-between gap-2 transition-all duration-300 ease-out border-b ${isScrolled
@@ -544,99 +302,38 @@ export const LandingPage: React.FC = () => {
         </div>
       )}
 
-      {/* 1. Informasi Dasar (#informasi-dasar) - Hero dengan Efek Stagger, Shimmer, dan 3D */}
+      {/* 1. Informasi Dasar (#informasi-dasar) - Hero Editorial + Latar Grid/Glow + Scene 3D */}
       <section
         id="informasi-dasar"
         ref={heroSectionRef}
         onMouseMove={handleHeroMouseMove}
         onMouseLeave={handleHeroMouseLeave}
-        className="relative bg-navy text-white overflow-hidden py-14 sm:py-20 lg:py-24 px-4 sm:px-8 lg:px-12"
+        className="relative bg-navy text-white overflow-hidden py-16 sm:py-24 lg:py-28 px-4 sm:px-8 lg:px-12"
       >
-        {/* Sweep Gold SVG Kurva Halus dengan Drift Perlahan */}
-        <div
-          className="absolute inset-0 pointer-events-none opacity-70 landing-svg-drift"
-          aria-hidden="true"
-          style={
-            !isMobile && !prefersReducedMotion
-              ? {
-                transform: `translate3d(${(pointerOffset.x * -8).toFixed(1)}px, ${(
-                  pointerOffset.y * -6
-                ).toFixed(1)}px, 0)`,
-                transition: 'transform 300ms ease-out',
-              }
-              : undefined
-          }
-        >
-          <svg
-            className="w-full h-full object-cover"
-            viewBox="0 0 1200 600"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            preserveAspectRatio="none"
-          >
-            <path
-              d="M-100 350 C 300 150, 600 550, 1300 200"
-              className="stroke-gold"
-              strokeWidth="2.5"
-              strokeOpacity="0.55"
-            />
-            <path
-              d="M-50 400 C 350 200, 650 600, 1350 250"
-              className="stroke-gold"
-              strokeWidth="1.5"
-              strokeOpacity="0.28"
-            />
-            <circle
-              cx="1000"
-              cy="250"
-              r="220"
-              className="stroke-gold"
-              strokeWidth="1"
-              strokeOpacity="0.18"
-            />
-          </svg>
-        </div>
-
-        {/* Partikel Emas Halus Melayang (Hanya Desktop/Tablet) */}
-        <div className="absolute inset-0 pointer-events-none" aria-hidden="true">
-          <span
-            className="landing-particle w-1.5 h-1.5"
-            style={{ top: '18%', left: '12%', animationDelay: '0s' }}
-          />
-          <span
-            className="landing-particle w-2 h-2"
-            style={{ top: '72%', left: '24%', animationDelay: '1.8s' }}
-          />
-          <span
-            className="landing-particle w-1.5 h-1.5"
-            style={{ top: '26%', left: '54%', animationDelay: '0.9s' }}
-          />
-          <span
-            className="landing-particle w-2 h-2"
-            style={{ top: '80%', left: '62%', animationDelay: '2.6s' }}
-          />
-          <span
-            className="landing-particle w-1.5 h-1.5"
-            style={{ top: '16%', right: '14%', animationDelay: '1.2s' }}
-          />
-        </div>
+        <SectionBackground
+          variant="hero"
+          scrollProgress={scrollProgress}
+          pointerOffset={pointerOffset}
+          isMobile={isMobile}
+          prefersReducedMotion={prefersReducedMotion}
+        />
 
         <div className="relative z-10 max-w-content mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
-          {/* Kolom Teks Kiri */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="landing-hero-enter landing-hero-delay-1 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-gold text-xs font-semibold border border-white/15">
+          {/* Kolom Teks Kiri - Editorial Typography dengan Hierarchy Jelas */}
+          <div className="lg:col-span-7 space-y-6">
+            <div className="landing-hero-enter landing-hero-delay-1 inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 text-gold text-xs font-semibold tracking-wide border border-gold/25">
               <span className="w-2 h-2 rounded-full bg-gold flex-shrink-0" />
               <span>EXIT — Early Investment Take Over</span>
             </div>
 
-            <h1 className="landing-hero-enter landing-hero-delay-2 text-3xl sm:text-4xl lg:text-5xl font-bold text-white leading-tight">
+            <h1 className="landing-hero-enter landing-hero-delay-2 text-4xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.12] tracking-tight">
               Wujudkan Likuiditas Investasi yang{' '}
               <span className="landing-gold-shimmer inline-block">
                 Lebih Fleksibel
               </span>
             </h1>
 
-            <div className="landing-hero-enter landing-hero-delay-3 space-y-3 text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed font-normal">
+            <div className="landing-hero-enter landing-hero-delay-3 space-y-3.5 text-sm sm:text-base text-white/85 max-w-2xl leading-relaxed font-normal">
               <p>
                 EXIT adalah platform perantara yang mempertemukan investor yang ingin mengalihkan posisi investasinya dengan calon investor yang mencari peluang investasi melalui mekanisme take-over.
               </p>
@@ -649,12 +346,12 @@ export const LandingPage: React.FC = () => {
               Your Investment, Your Exit.
             </p>
 
-            <div className="landing-hero-enter landing-hero-delay-5 flex flex-wrap items-center gap-3 pt-2">
+            <div className="landing-hero-enter landing-hero-delay-5 flex flex-wrap items-center gap-3.5 pt-2">
               <Button
                 variant="primary"
                 size="lg"
                 iconRight={ArrowRight}
-                className="group transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(212,166,87,0.38)] [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1"
+                className="group transition-all duration-300 ease-out hover:-translate-y-0.5 hover:shadow-[0_12px_28px_rgba(212,166,87,0.42)] [&_svg]:transition-transform [&_svg]:duration-300 hover:[&_svg]:translate-x-1"
                 onClick={() => navigate('/register')}
               >
                 Daftar
@@ -671,10 +368,10 @@ export const LandingPage: React.FC = () => {
             </div>
           </div>
 
-          {/* Kolom Kanan: Scene 3D Interaktif + Kartu Ringkasan Ekosistem EXIT */}
-          <div className="lg:col-span-5 relative flex items-center justify-center py-4 lg:py-8">
-            {/* Three.js Canvas Prosedural Transparan di Belakang/Sekitar Kartu */}
-            <div className="absolute -inset-4 sm:-inset-8 lg:-inset-10 z-0 pointer-events-none">
+          {/* Kolom Kanan: Three.js Scene + Kartu Ringkasan Ekosistem EXIT (Glassmorphic Subtle, Teks Tajam) */}
+          <div className="lg:col-span-5 relative flex items-center justify-center py-8 sm:py-10 px-2 sm:px-6 overflow-hidden rounded-xl">
+            {/* Kanvas Three.js terbatasi di kolom kanan tanpa CSS upscale dan di bawah kartu */}
+            <div className="absolute inset-0 z-0 pointer-events-none">
               <Hero3DErrorBoundary fallback={null}>
                 <Suspense fallback={null}>
                   <Hero3D
@@ -688,34 +385,37 @@ export const LandingPage: React.FC = () => {
               </Hero3DErrorBoundary>
             </div>
 
-            {/* Kartu Ringkasan Ekosistem EXIT dengan CSS 3D Tilt + Float */}
+            {/* Kartu Ringkasan Ekosistem EXIT: Latar Glassmorphic di z-0, Teks Datar Tajam di z-10 */}
             <div className="relative z-10 w-full max-w-md lg:max-w-none">
               <TiltCard
-                maxTilt={6}
-                translateZ={16}
+                variant="navy"
+                maxTilt={5}
                 glareOpacity={0.18}
-                disableDepthLift
-                className="rounded-lg"
+                surfaceClassName="bg-navy/75 backdrop-blur-[6px] border border-white/15"
               >
-                <div className="landing-hero-float bg-navy/75 backdrop-blur-md rounded-lg p-5 sm:p-6 border border-gold/30 space-y-4">
-                  <span className="text-xs font-bold text-gold uppercase tracking-wider block">
-                    Ringkasan Ekosistem EXIT
-                  </span>
+                <div className="p-6 space-y-4">
+                  <div className="flex items-center justify-between border-b border-white/10 pb-3">
+                    <span className="text-xs font-bold text-gold uppercase tracking-wider">
+                      Ringkasan Ekosistem EXIT
+                    </span>
+                    <span className="w-2 h-2 rounded-full bg-gold/80" />
+                  </div>
+
                   <div className="space-y-3 text-xs">
-                    <div className="landing-hero-enter landing-hero-delay-2 p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
-                      <span className="text-white/75">Instrumen Tersedia:</span>
+                    <div className="landing-hero-enter landing-hero-delay-2 p-3.5 bg-white/[0.06] rounded-md border border-white/10 flex justify-between items-center gap-2">
+                      <span className="text-white/80">Instrumen Tersedia:</span>
                       <span className="font-bold text-white text-right">
                         P2P Lending & SCF
                       </span>
                     </div>
-                    <div className="landing-hero-enter landing-hero-delay-3 p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
-                      <span className="text-white/75">Mekanisme Utama:</span>
+                    <div className="landing-hero-enter landing-hero-delay-3 p-3.5 bg-white/[0.06] rounded-md border border-white/10 flex justify-between items-center gap-2">
+                      <span className="text-white/80">Mekanisme Utama:</span>
                       <span className="font-bold text-white text-right">
                         Take-Over Posisi
                       </span>
                     </div>
-                    <div className="landing-hero-enter landing-hero-delay-4 p-3 bg-white/5 rounded border border-white/10 flex justify-between items-center gap-2">
-                      <span className="text-white/75">Tata Kelola Proses:</span>
+                    <div className="landing-hero-enter landing-hero-delay-4 p-3.5 bg-white/[0.06] rounded-md border border-gold/25 flex justify-between items-center gap-2">
+                      <span className="text-white/80">Tata Kelola Proses:</span>
                       <span className="font-bold text-gold text-right">
                         Terstruktur & Terpantau
                       </span>
@@ -729,7 +429,7 @@ export const LandingPage: React.FC = () => {
 
         {/* Pembatas Kurva Halus Hero -> Cara Kerja */}
         <div
-          className="absolute bottom-0 left-0 right-0 pointer-events-none overflow-hidden leading-none"
+          className="absolute bottom-0 left-0 right-0 pointer-events-none overflow-hidden leading-none z-10"
           aria-hidden="true"
         >
           <svg
@@ -747,20 +447,26 @@ export const LandingPage: React.FC = () => {
       <section
         id="cara-kerja"
         ref={caraKerjaReveal.ref}
-        className="relative py-16 sm:py-20 px-4 sm:px-8 lg:px-12 bg-surface"
+        className="relative py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-surface overflow-hidden"
       >
+        <SectionBackground
+          variant="cara-kerja"
+          isMobile={isMobile}
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
         <div
-          className={`max-w-content mx-auto space-y-10 landing-reveal ${caraKerjaReveal.isVisible ? 'is-visible' : ''
+          className={`relative z-10 max-w-content mx-auto space-y-12 landing-reveal ${caraKerjaReveal.isVisible ? 'is-visible' : ''
             }`}
         >
-          <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
+          <div className="text-center space-y-3 max-w-2xl mx-auto">
+            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold tracking-wide">
               Cara Kerja
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Bagaimana EXIT Bekerja?
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               Lima tahapan terstruktur untuk menghubungkan investor penjual, calon investor pengambil alih, dan platform mitra.
             </p>
           </div>
@@ -772,23 +478,27 @@ export const LandingPage: React.FC = () => {
               className="hidden lg:block absolute top-10 left-8 right-8 h-0.5 bg-gradient-to-r from-gold/25 via-gold to-gold/25 landing-connector-line pointer-events-none"
             />
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 relative z-10">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 relative z-10">
               {steps.map((st, idx) => (
                 <div
                   key={st.number}
                   className={`landing-reveal h-full ${caraKerjaReveal.isVisible ? 'is-visible' : ''
                     }`}
-                  style={{ transitionDelay: `${idx * 100}ms` }}
+                  style={{ transitionDelay: `${idx * 95}ms` }}
                 >
-                  <TiltCard className="h-full rounded-lg bg-ivory border border-border">
-                    <div className="p-6 space-y-3 relative overflow-hidden h-full">
-                      <span className="text-3xl font-bold text-navy/10 absolute right-4 top-3 pointer-events-none">
+                  <TiltCard
+                    maxTilt={5}
+                    surfaceClassName="bg-ivory/90 backdrop-blur-[4px] border border-gold/25"
+                    className="h-full"
+                  >
+                    <div className="p-6 space-y-3.5 relative overflow-hidden h-full">
+                      <span className="text-3xl font-bold text-navy/10 absolute right-5 top-3.5 pointer-events-none">
                         <CountUpNumber target={idx + 1} padZero={2} />
                       </span>
-                      <span className="landing-card-icon w-8 h-8 rounded-full bg-gold text-navy font-bold text-xs flex items-center justify-center shadow-sm">
+                      <span className="landing-step-badge landing-card-icon w-9 h-9 rounded-full bg-gold text-navy font-bold text-xs flex items-center justify-center">
                         <CountUpNumber target={idx + 1} padZero={2} />
                       </span>
-                      <h3 className="text-sm sm:text-base font-bold text-navy leading-snug">
+                      <h3 className="text-base font-bold text-navy leading-snug">
                         {st.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
@@ -805,7 +515,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Pembatas Gradient Lembut Cara Kerja -> Fitur */}
       <div
-        className="h-8 bg-gradient-to-b from-surface to-ivory pointer-events-none"
+        className="h-10 bg-gradient-to-b from-surface to-ivory pointer-events-none"
         aria-hidden="true"
       />
 
@@ -813,25 +523,31 @@ export const LandingPage: React.FC = () => {
       <section
         id="fitur"
         ref={fiturReveal.ref}
-        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 max-w-content mx-auto w-full"
+        className="relative py-14 sm:py-20 px-4 sm:px-8 lg:px-12 bg-ivory overflow-hidden"
       >
+        <SectionBackground
+          variant="fitur"
+          isMobile={isMobile}
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
         <div
-          className={`space-y-10 landing-reveal ${fiturReveal.isVisible ? 'is-visible' : ''
+          className={`relative z-10 max-w-content mx-auto w-full space-y-12 landing-reveal ${fiturReveal.isVisible ? 'is-visible' : ''
             }`}
         >
-          <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
+          <div className="text-center space-y-3 max-w-2xl mx-auto">
+            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold tracking-wide">
               Fitur Utama
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Fitur yang Mendukung Keputusan Investor
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               Dirancang untuk menghadirkan transparansi informasi, pencocokan profil risiko, serta pemantauan proses pengalihan.
             </p>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map((feat, idx) => {
               const Icon = feat.icon;
               return (
@@ -841,8 +557,13 @@ export const LandingPage: React.FC = () => {
                     }`}
                   style={{ transitionDelay: `${idx * 90}ms` }}
                 >
-                  <TiltCard className="h-full rounded-lg bg-surface border border-border">
-                    <div className="p-5 sm:p-6 space-y-3 h-full">
+                  <TiltCard
+                    maxTilt={5}
+                    glareOpacity={0.18}
+                    surfaceClassName="bg-surface/85 backdrop-blur-[4px] border border-gold/25"
+                    className="h-full"
+                  >
+                    <div className="p-6 space-y-3.5 h-full">
                       <div className="flex items-center justify-between gap-2">
                         <div className="landing-card-icon w-10 h-10 rounded-md bg-navy text-gold flex items-center justify-center flex-shrink-0">
                           <Icon className="w-5 h-5" />
@@ -851,7 +572,7 @@ export const LandingPage: React.FC = () => {
                           <CountUpNumber target={idx + 1} padZero={2} />
                         </span>
                       </div>
-                      <h3 className="text-sm sm:text-base font-bold text-navy leading-snug">
+                      <h3 className="text-base font-bold text-navy leading-snug">
                         {feat.title}
                       </h3>
                       <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
@@ -868,7 +589,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Pembatas Gradient Lembut Fitur -> FAQ */}
       <div
-        className="h-8 bg-gradient-to-b from-ivory to-surface pointer-events-none"
+        className="h-10 bg-gradient-to-b from-ivory to-surface pointer-events-none"
         aria-hidden="true"
       />
 
@@ -876,20 +597,26 @@ export const LandingPage: React.FC = () => {
       <section
         id="faq"
         ref={faqReveal.ref}
-        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-surface"
+        className="relative py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-surface overflow-hidden"
       >
+        <SectionBackground
+          variant="faq"
+          isMobile={isMobile}
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
         <div
-          className={`max-w-3xl mx-auto space-y-8 landing-reveal ${faqReveal.isVisible ? 'is-visible' : ''
+          className={`relative z-10 max-w-3xl mx-auto space-y-10 landing-reveal ${faqReveal.isVisible ? 'is-visible' : ''
             }`}
         >
-          <div className="text-center space-y-2.5">
-            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
+          <div className="text-center space-y-3">
+            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold tracking-wide">
               FAQ
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Pertanyaan yang Sering Diajukan
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               Informasi transparan seputar peran perantara, kelayakan pengalihan, risiko, dan penyelesaian di EXIT.
             </p>
           </div>
@@ -900,7 +627,7 @@ export const LandingPage: React.FC = () => {
 
       {/* Pembatas Gradient Lembut FAQ -> About Us */}
       <div
-        className="h-8 bg-gradient-to-b from-surface to-ivory pointer-events-none"
+        className="h-10 bg-gradient-to-b from-surface to-ivory pointer-events-none"
         aria-hidden="true"
       />
 
@@ -908,74 +635,88 @@ export const LandingPage: React.FC = () => {
       <section
         id="about-us"
         ref={aboutReveal.ref}
-        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-ivory"
+        className="relative py-16 sm:py-24 px-4 sm:px-8 lg:px-12 bg-ivory overflow-hidden"
       >
+        <SectionBackground
+          variant="about-us"
+          scrollProgress={scrollProgress}
+          isMobile={isMobile}
+          prefersReducedMotion={prefersReducedMotion}
+        />
+
         <div
-          className={`max-w-content mx-auto space-y-10 landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
+          className={`relative z-10 max-w-content mx-auto space-y-12 landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
             }`}
         >
-          <div className="text-center space-y-2.5 max-w-2xl mx-auto">
-            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
+          <div className="text-center space-y-3 max-w-2xl mx-auto">
+            <span className="inline-block px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold tracking-wide">
               About Us
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
+            <h2 className="text-3xl sm:text-4xl font-bold text-navy tracking-tight">
               Tentang EXIT & Tim di Baliknya
             </h2>
-            <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+            <p className="text-sm sm:text-base text-ink-muted leading-relaxed">
               EXIT (Early Investment Take Over) hadir sebagai ekosistem perantara yang membantu investor mengelola kebutuhan likuiditas lebih awal dengan tata kelola informasi yang jelas.
             </p>
           </div>
 
           {/* Visi & Misi */}
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div
-              className={`landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
+              className={`landing-reveal h-full ${aboutReveal.isVisible ? 'is-visible' : ''
                 }`}
               style={{ transitionDelay: '80ms' }}
             >
-              <Card
+              <TiltCard
                 variant="navy"
-                padding="md"
-                className="space-y-2 h-full landing-card-depth"
+                maxTilt={4}
+                glareOpacity={0.14}
+                surfaceClassName="bg-navy border border-gold/25"
+                className="h-full"
               >
-                <span className="text-xs font-bold text-gold uppercase tracking-wider block">
-                  Visi
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-white">
-                  Likuiditas Investasi yang Terstruktur dan Terbuka
-                </h3>
-                <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
-                  Menjadi platform perantara pengalihan posisi investasi yang andal, transparan, dan terintegrasi untuk memperluas akses likuiditas bagi investor P2P Lending dan SCF.
-                </p>
-              </Card>
+                <div className="p-6 space-y-2.5 h-full">
+                  <span className="text-xs font-bold text-gold uppercase tracking-wider block">
+                    Visi
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-white leading-snug">
+                    Likuiditas Investasi yang Terstruktur dan Terbuka
+                  </h3>
+                  <p className="text-xs sm:text-sm text-white/80 leading-relaxed">
+                    Menjadi platform perantara pengalihan posisi investasi yang andal, transparan, dan terintegrasi untuk memperluas akses likuiditas bagi investor P2P Lending dan SCF.
+                  </p>
+                </div>
+              </TiltCard>
             </div>
 
             <div
-              className={`landing-reveal ${aboutReveal.isVisible ? 'is-visible' : ''
+              className={`landing-reveal h-full ${aboutReveal.isVisible ? 'is-visible' : ''
                 }`}
               style={{ transitionDelay: '180ms' }}
             >
-              <Card
-                variant="surface"
-                padding="md"
-                className="space-y-2 h-full landing-card-depth"
+              <TiltCard
+                maxTilt={4}
+                glareOpacity={0.14}
+                surfaceClassName="bg-surface/90 backdrop-blur-[4px] border border-gold/25"
+                className="h-full"
               >
-                <span className="inline-block px-2.5 py-0.5 rounded bg-navy text-gold text-[11px] font-semibold">
-                  Misi
-                </span>
-                <h3 className="text-base sm:text-lg font-bold text-navy">
-                  Standardisasi Informasi & Kepatuhan Mitra
-                </h3>
-                <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
-                  Menyajikan informasi posisi investasi secara terstandardisasi, menyediakan mekanisme pemeriksaan kelayakan awal bersama platform mitra, dan mendampingi proses negosiasi hingga penyelesaian secara tertib.
-                </p>
-              </Card>
+                <div className="p-6 space-y-2.5 h-full">
+                  <span className="inline-block px-2.5 py-0.5 rounded bg-navy text-gold text-[11px] font-semibold">
+                    Misi
+                  </span>
+                  <h3 className="text-lg sm:text-xl font-bold text-navy leading-snug">
+                    Standardisasi Informasi & Kepatuhan Mitra
+                  </h3>
+                  <p className="text-xs sm:text-sm text-ink-muted leading-relaxed">
+                    Menyajikan informasi posisi investasi secara terstandardisasi, menyediakan mekanisme pemeriksaan kelayakan awal bersama platform mitra, dan mendampingi proses negosiasi hingga penyelesaian secara tertib.
+                  </p>
+                </div>
+              </TiltCard>
             </div>
           </div>
 
           {/* Daftar Tim EXIT */}
-          <div className="space-y-4">
-            <h3 className="text-base sm:text-lg font-bold text-navy text-center">
+          <div className="space-y-5">
+            <h3 className="text-lg font-bold text-navy text-center">
               Tim Pengembang EXIT
             </h3>
 
@@ -985,10 +726,14 @@ export const LandingPage: React.FC = () => {
                   key={member.name}
                   className={`landing-reveal h-full ${aboutReveal.isVisible ? 'is-visible' : ''
                     }`}
-                  style={{ transitionDelay: `${idx * 90}ms` }}
+                  style={{ transitionDelay: `${idx * 85}ms` }}
                 >
-                  <TiltCard className="h-full rounded-lg bg-surface border border-border">
-                    <div className="p-4 flex sm:flex-col items-center sm:text-center gap-3.5 sm:gap-3 h-full">
+                  <TiltCard
+                    maxTilt={5}
+                    surfaceClassName="bg-surface/90 backdrop-blur-[4px] border border-gold/25"
+                    className="h-full"
+                  >
+                    <div className="p-4 sm:p-5 flex sm:flex-col items-center sm:text-center gap-3.5 sm:gap-3 h-full">
                       <div className="landing-card-icon w-11 h-11 rounded-full bg-navy text-gold font-bold text-sm flex items-center justify-center flex-shrink-0 border border-gold/40">
                         {member.initials}
                       </div>
@@ -1009,62 +754,14 @@ export const LandingPage: React.FC = () => {
         </div>
       </section>
 
-      {/* Pembatas Gradient Lembut About Us -> Kebijakan Privasi */}
+      {/* Golden Flow Pembatas Lembut About Us -> Kebijakan Privasi */}
       <div
-        className="h-8 bg-gradient-to-b from-ivory to-surface pointer-events-none"
+        className="h-10 bg-gradient-to-b from-ivory to-surface pointer-events-none"
         aria-hidden="true"
       />
 
-      {/* 6. Kebijakan Privasi (#kebijakan-privasi) */}
-      <section
-        id="kebijakan-privasi"
-        ref={privasiReveal.ref}
-        className="py-12 sm:py-16 px-4 sm:px-8 lg:px-12 bg-surface"
-      >
-        <div
-          className={`max-w-4xl mx-auto space-y-8 landing-reveal ${privasiReveal.isVisible ? 'is-visible' : ''
-            }`}
-        >
-          <div className="text-center space-y-3">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-navy text-gold text-xs font-semibold">
-              <Lock className="w-3.5 h-3.5" />
-              <span>Kebijakan Privasi</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold text-navy">
-              KEBIJAKAN PRIVASI
-            </h2>
-            <p className="text-xs sm:text-sm font-semibold text-navy">
-              EXIT – EARLY INVESTMENT TAKE OVER ·{' '}
-              <span className="italic">Your Investment, Your Exit.</span>
-            </p>
-            <p className="text-xs font-medium text-ink-muted">
-              Tanggal Berlaku: 1 Desember 2026
-            </p>
-            <p className="text-xs sm:text-sm text-ink-muted max-w-2xl mx-auto leading-relaxed">
-              EXIT menghargai privasi dan keamanan data setiap pengguna. Kebijakan Privasi ini menjelaskan bagaimana EXIT mengumpulkan, menggunakan, menyimpan, dan melindungi informasi pribadi pengguna saat mengakses dan menggunakan layanan EXIT.
-            </p>
-          </div>
-
-          <LandingAccordion defaultOpenId="priv-1" items={privacyItems} />
-
-          {/* Penutup Kebijakan Privasi */}
-          <Card variant="ivory" padding="md" className="text-center space-y-2 landing-card-depth">
-            <div className="inline-flex items-center justify-center gap-2 text-xs font-semibold text-navy">
-              <Mail className="w-4 h-4 text-navy flex-shrink-0" />
-              <span>Kontak Privasi Resmi: [EMAIL KONTAK PRIVASI]</span>
-            </div>
-            <p className="text-xs font-bold text-navy">
-              EXIT – EARLY INVESTMENT TAKE OVER
-            </p>
-            <p className="text-xs italic text-ink-muted">
-              Your Investment, Your Exit.
-            </p>
-            <p className="text-xs text-ink-muted max-w-xl mx-auto leading-relaxed">
-              Kami berkomitmen untuk menjaga kepercayaan pengguna melalui pengelolaan informasi yang transparan, bertanggung jawab, dan aman.
-            </p>
-          </Card>
-        </div>
-      </section>
+      {/* 6. Kebijakan Privasi (#kebijakan-privasi) - Desain Editorial Sticky TOC + Open Cards */}
+      <PrivacyPolicySection />
 
       {/* Footer */}
       <footer className="mt-auto py-10 bg-navy text-white text-xs border-t border-white/10 px-4 sm:px-8 lg:px-12">
