@@ -2,3 +2,5 @@
 dist
 .gemini
 *.log
+.env
+.env.local

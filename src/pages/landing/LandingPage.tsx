@@ -12,6 +12,7 @@ import {
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
 import { Accordion } from '@/components/ui/Accordion';
+import { UserFlowSection } from '@/components/flow/UserFlowSection';
 
 export const LandingPage: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -428,6 +429,9 @@ export const LandingPage: React.FC = () => {
           />
         </div>
       </section>
+
+      {/* Alur Flow Pengguna EXIT (UF 1 - UF 8) */}
+      <UserFlowSection />
 
       {/* Footer */}
       <footer className="mt-auto py-10 bg-navy text-white text-xs border-t border-white/10 px-4 sm:px-8 lg:px-12">
