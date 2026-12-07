@@ -1,0 +1,200 @@
+/* Tema Dashboard & Auth EXIT (CSS variables terpusat di satu tempat)
+   Landing Page tetap menggunakan nilai :root bawaan tanpa terpengaruh .dashboard-theme. */
+
+:root {
+  --exit-navy-rgb: 8 31 59;
+  --exit-navy-dark-rgb: 5 20 39;
+  --exit-navy-light-rgb: 14 47 86;
+  --exit-ivory-rgb: 248 245 239;
+  --exit-gold-rgb: 212 166 87;
+  --exit-gold-hover-rgb: 194 148 69;
+  --exit-gold-active-rgb: 194 148 69;
+  --exit-gold-light-rgb: 244 232 210;
+  --exit-beige-rgb: 244 232 210;
+  --exit-ink-muted: rgba(8, 31, 59, 0.65);
+  --exit-border: rgba(8, 31, 59, 0.12);
+  --exit-shadow-card: 0 1px 3px rgba(8, 31, 59, 0.08);
+}
+
+.dashboard-theme {
+  /* Token Warna Dashboard */
+  --dash-ivory: #FAF6EE;
+  --dash-surface: #FFFFFF;
+  --dash-border: #EADFC8;
+  --dash-beige: #F3E6D0;
+  --dash-gold: #C9A24D;
+  --dash-gold-active: #A8802F;
+  --dash-navy: #0B1B33;
+  --dash-ink-muted: #5B6780;
+
+  /* Pemetaan ke token Tailwind agar seluruh kartu & teks dashboard konsisten */
+  --exit-ivory-rgb: 250 246 238;
+  --exit-navy-rgb: 11 27 51;
+  --exit-navy-dark-rgb: 7 18 36;
+  --exit-navy-light-rgb: 19 42 74;
+  --exit-gold-rgb: 201 162 77;
+  --exit-gold-hover-rgb: 168 128 47;
+  --exit-gold-active-rgb: 168 128 47;
+  --exit-gold-light-rgb: 243 230 208;
+  --exit-beige-rgb: 243 230 208;
+  --exit-ink-muted: var(--dash-ink-muted);
+  --exit-border: var(--dash-border);
+  --exit-shadow-card:
+    0 1px 2px rgba(11, 27, 51, 0.04),
+    0 6px 18px rgba(11, 27, 51, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+
+  background-color: var(--dash-ivory);
+  color: var(--dash-navy);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+/* Kedalaman 3D halus pada Sidebar terang */
+.dash-sidebar-depth {
+  background-color: var(--dash-ivory);
+  border-color: var(--dash-border);
+  box-shadow:
+    2px 0 10px rgba(11, 27, 51, 0.04),
+    8px 0 28px rgba(11, 27, 51, 0.06);
+  transition:
+    width 280ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 260ms ease-out;
+}
+
+/* Efek item menu sidebar: hover bergeser 2px dengan glow emas tipis */
+.dash-nav-item {
+  transition:
+    transform 220ms cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 200ms ease-out,
+    color 200ms ease-out,
+    box-shadow 220ms ease-out;
+}
+
+@media (hover: hover) {
+  .dash-nav-item:hover {
+    transform: translateX(2px);
+    box-shadow: 0 2px 10px rgba(201, 162, 77, 0.16);
+  }
+}
+
+/* Efek masuk kartu bertahap & animasi auth */
+@keyframes dashFadeSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.dash-enter {
+  opacity: 0;
+  animation: dashFadeSlideUp 420ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dash-sidebar-depth,
+  .dash-nav-item {
+    transition: none !important;
+  }
+
+  .dash-nav-item:hover {
+    transform: none !important;
+  }
+
+  .dash-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
+/* === AUTH 3D PANEL & ANIMASI === */
+@keyframes authGlowDrift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(24px, -16px, 0) scale(1.08);
+    opacity: 0.3;
+  }
+}
+
+@keyframes authGridDrift {
+  0% {
+    transform: rotateX(60deg) translateY(0);
+  }
+  100% {
+    transform: rotateX(60deg) translateY(42px);
+  }
+}
+
+@keyframes authCoinFloat {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+  50% {
+    transform: translate3d(0, -10px, 0) rotateY(18deg);
+  }
+}
+
+@keyframes authStepSlideIn {
+  0% {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.auth-glow-drift {
+  animation: authGlowDrift 14s ease-in-out infinite;
+}
+
+.auth-grid-drift {
+  animation: authGridDrift 16s linear infinite;
+}
+
+.auth-coin-3d {
+  animation: authCoinFloat 6.5s ease-in-out infinite;
+  transform-style: preserve-3d;
+}
+
+.auth-step-enter {
+  animation: authStepSlideIn 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.auth-input-glow:focus,
+.auth-input-glow:focus-within {
+  border-color: var(--dash-gold, #C9A24D) !important;
+  box-shadow: 0 0 0 3px rgba(201, 162, 77, 0.18);
+}
+
+@media (max-width: 767px) {
+  .auth-glow-drift,
+  .auth-grid-drift,
+  .auth-coin-3d {
+    animation: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .auth-glow-drift,
+  .auth-grid-drift,
+  .auth-coin-3d,
+  .auth-step-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}

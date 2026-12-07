@@ -16,6 +16,7 @@ import {
 
 interface SidebarProps {
   isOpen?: boolean;
+  isCollapsed?: boolean;
   onClose?: () => void;
 }
 
@@ -31,31 +32,52 @@ export const mainNavItems = [
   { label: 'Help & Support', path: '/app/help', icon: HelpCircle },
 ];
 
-export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
+export const Sidebar: React.FC<SidebarProps> = ({
+  isOpen = false,
+  isCollapsed = false,
+  onClose,
+}) => {
   const location = useLocation();
 
   return (
     <aside
       className={`
-        fixed top-0 bottom-0 left-0 z-40 w-sidebar bg-navy text-white flex flex-col justify-between
-        transition-transform duration-200 ease-in-out border-r border-navy-light
+        dash-sidebar-depth fixed top-0 bottom-0 left-0 z-40 flex flex-col justify-between border-r
+        ${isCollapsed ? 'w-[240px] lg:w-[76px]' : 'w-[240px]'}
         ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full lg:translate-x-0'}
       `}
     >
-      <div className="flex flex-col flex-1 overflow-y-auto">
-        {/* Header with Logo on Ivory Plate */}
-        <div className="p-4 flex items-center justify-between border-b border-white/10">
-          <div className="bg-ivory rounded-md px-3.5 py-2 flex items-center justify-center shadow-sm w-full">
+      <div className="flex flex-col flex-1 overflow-y-auto overflow-x-hidden">
+        {/* Header Sidebar dengan Logo EXIT Versi Gelap di Atas Latar Ivory */}
+        <div
+          className={`h-topbar px-4 flex items-center border-b border-border flex-shrink-0 ${isCollapsed ? 'justify-between lg:justify-center lg:px-2' : 'justify-between'
+            }`}
+        >
+          <div
+            className={`flex items-center justify-center transition-all ${isCollapsed ? 'lg:hidden' : ''
+              }`}
+          >
             <img
               src="/logo-full.png"
               alt="EXIT - Early Investment Take Over"
               className="w-[124px] h-auto object-contain block"
             />
           </div>
+
+          {isCollapsed && (
+            <div
+              className="hidden lg:flex w-10 h-10 rounded-md bg-surface border border-border items-center justify-center shadow-xs font-bold text-xs text-navy tracking-wider"
+              title="EXIT — Early Investment Take Over"
+            >
+              EXIT
+            </div>
+          )}
+
           {onClose && (
             <button
+              type="button"
               onClick={onClose}
-              className="lg:hidden ml-2 p-1 text-white/70 hover:text-white rounded"
+              className="lg:hidden ml-2 p-1.5 text-ink-muted hover:text-navy hover:bg-beige/50 rounded-md transition-colors"
               aria-label="Tutup Menu"
             >
               <X className="w-5 h-5" />
@@ -64,7 +86,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
         </div>
 
         {/* Navigation Links */}
-        <nav className="p-3 space-y-1 mt-2 flex-1">
+        <nav className="p-3 space-y-1.5 mt-2 flex-1" aria-label="Menu Utama">
           {mainNavItems.map((item) => {
             const Icon = item.icon;
             const isActive = location.pathname === item.path;
@@ -75,19 +97,40 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
                 to={item.path}
                 onClick={onClose}
                 className={`
-                  flex items-center gap-3 px-3 py-2.5 rounded-md text-xs font-semibold transition-all relative
+                  dash-nav-item group relative flex items-center rounded-md text-xs font-semibold
+                  ${isCollapsed ? 'px-3 py-2.5 lg:justify-center lg:px-0' : 'gap-3 px-3.5 py-2.5'}
                   ${isActive
-                    ? 'bg-navy-light text-gold'
-                    : 'text-white/75 hover:text-white hover:bg-white/5'
+                    ? 'bg-beige text-gold-active border border-gold/30 shadow-[0_2px_8px_rgba(201,162,77,0.14)]'
+                    : 'text-ink-muted hover:text-navy hover:bg-beige/45 border border-transparent'
                   }
                 `}
               >
-                {/* Gold Active Accent Bar */}
                 {isActive && (
-                  <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-gold rounded-r" />
+                  <span
+                    className={`absolute left-0 top-2 bottom-2 w-1 bg-gold rounded-r ${isCollapsed ? 'lg:top-2.5 lg:bottom-2.5' : ''
+                      }`}
+                  />
                 )}
-                <Icon className={`w-4 h-4 flex-shrink-0 ${isActive ? 'text-gold' : 'text-white/70'}`} />
-                <span>{item.label}</span>
+                <Icon
+                  strokeWidth={1.85}
+                  className={`w-[18px] h-[18px] flex-shrink-0 transition-colors ${isActive
+                      ? 'text-gold-active'
+                      : 'text-ink-muted group-hover:text-navy'
+                    }`}
+                />
+                <span className={`truncate ${isCollapsed ? 'lg:hidden' : ''}`}>
+                  {item.label}
+                </span>
+
+                {/* Tooltip hover saat mode ringkas desktop */}
+                {isCollapsed && (
+                  <span
+                    role="tooltip"
+                    className="hidden lg:group-hover:flex items-center absolute left-[calc(100%+10px)] top-1/2 -translate-y-1/2 bg-navy text-white text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-50 pointer-events-none"
+                  >
+                    {item.label}
+                  </span>
+                )}
               </NavLink>
             );
           })}
@@ -95,23 +138,41 @@ export const Sidebar: React.FC<SidebarProps> = ({ isOpen, onClose }) => {
       </div>
 
       {/* Bottom Section: Profile & Settings */}
-      <div className="p-3 border-t border-white/10">
+      <div className="p-3 border-t border-border">
         <NavLink
           to="/app/profile"
           onClick={onClose}
           className={`
-            flex items-center gap-3 px-3 py-2.5 rounded-md text-xs font-semibold transition-all relative
+            dash-nav-item group relative flex items-center rounded-md text-xs font-semibold
+            ${isCollapsed ? 'px-3 py-2.5 lg:justify-center lg:px-0' : 'gap-3 px-3.5 py-2.5'}
             ${location.pathname === '/app/profile'
-              ? 'bg-navy-light text-gold'
-              : 'text-white/75 hover:text-white hover:bg-white/5'
+              ? 'bg-beige text-gold-active border border-gold/30 shadow-[0_2px_8px_rgba(201,162,77,0.14)]'
+              : 'text-ink-muted hover:text-navy hover:bg-beige/45 border border-transparent'
             }
           `}
         >
           {location.pathname === '/app/profile' && (
-            <span className="absolute left-0 top-1.5 bottom-1.5 w-1 bg-gold rounded-r" />
+            <span className="absolute left-0 top-2 bottom-2 w-1 bg-gold rounded-r" />
           )}
-          <Settings className={`w-4 h-4 flex-shrink-0 ${location.pathname === '/app/profile' ? 'text-gold' : 'text-white/70'}`} />
-          <span>Profile & Settings</span>
+          <Settings
+            strokeWidth={1.85}
+            className={`w-[18px] h-[18px] flex-shrink-0 transition-colors ${location.pathname === '/app/profile'
+                ? 'text-gold-active'
+                : 'text-ink-muted group-hover:text-navy'
+              }`}
+          />
+          <span className={`truncate ${isCollapsed ? 'lg:hidden' : ''}`}>
+            Profile & Settings
+          </span>
+
+          {isCollapsed && (
+            <span
+              role="tooltip"
+              className="hidden lg:group-hover:flex items-center absolute left-[calc(100%+10px)] top-1/2 -translate-y-1/2 bg-navy text-white text-[11px] font-semibold px-2.5 py-1 rounded-md shadow-md whitespace-nowrap z-50 pointer-events-none"
+            >
+              Profile & Settings
+            </span>
+          )}
         </NavLink>
       </div>
     </aside>

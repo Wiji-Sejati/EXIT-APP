@@ -8,27 +8,29 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#081F3B',
-          dark: '#051427',
-          light: '#0E2F56',
+          DEFAULT: 'rgb(var(--exit-navy-rgb) / <alpha-value>)',
+          dark: 'rgb(var(--exit-navy-dark-rgb) / <alpha-value>)',
+          light: 'rgb(var(--exit-navy-light-rgb) / <alpha-value>)',
         },
         ivory: {
-          DEFAULT: '#F8F5EF',
+          DEFAULT: 'rgb(var(--exit-ivory-rgb) / <alpha-value>)',
           light: '#FCFAF7',
           dark: '#EDE8DE',
         },
         gold: {
-          DEFAULT: '#D4A657',
-          hover: '#C29445',
-          light: '#F4E8D2',
+          DEFAULT: 'rgb(var(--exit-gold-rgb) / <alpha-value>)',
+          hover: 'rgb(var(--exit-gold-hover-rgb) / <alpha-value>)',
+          active: 'rgb(var(--exit-gold-active-rgb) / <alpha-value>)',
+          light: 'rgb(var(--exit-gold-light-rgb) / <alpha-value>)',
         },
+        beige: 'rgb(var(--exit-beige-rgb) / <alpha-value>)',
         surface: '#FFFFFF',
         ink: {
-          DEFAULT: '#081F3B',
-          muted: 'rgba(8, 31, 59, 0.65)',
+          DEFAULT: 'rgb(var(--exit-navy-rgb) / <alpha-value>)',
+          muted: 'color-mix(in srgb, var(--exit-ink-muted) calc(<alpha-value> * 100%), transparent)',
         },
         border: {
-          DEFAULT: 'rgba(8, 31, 59, 0.12)',
+          DEFAULT: 'color-mix(in srgb, var(--exit-border) calc(<alpha-value> * 100%), transparent)',
         },
         status: {
           success: '#2E8B57',
@@ -60,7 +62,7 @@ export default {
         base: '8px',
       },
       boxShadow: {
-        card: '0 1px 3px rgba(8, 31, 59, 0.08)',
+        card: 'var(--exit-shadow-card)',
       },
       width: {
         sidebar: '240px',

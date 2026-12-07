@@ -9,15 +9,38 @@ interface RouteMetadata {
   subtitle: string;
 }
 
+const SIDEBAR_STORAGE_KEY = 'exit_sidebar_collapsed';
+
 export const AppShell: React.FC = () => {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState<boolean>(() => {
+    try {
+      return localStorage.getItem(SIDEBAR_STORAGE_KEY) === 'true';
+    } catch {
+      return false;
+    }
+  });
+
   const location = useLocation();
   const user = getUserProfile();
+  const displayNickname = user.nickname || user.name?.split(' ')[0] || 'Investor';
+
+  const handleToggleDesktopSidebar = () => {
+    setSidebarCollapsed((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(SIDEBAR_STORAGE_KEY, String(next));
+      } catch {
+        // ignore storage errors
+      }
+      return next;
+    });
+  };
 
   const routeMetadataMap: Record<string, RouteMetadata> = {
     '/app/overview': {
       title: 'Overview',
-      subtitle: `Selamat datang kembali, ${user.nickname}! Kelola investasi, pantau performa, dan temukan peluang take-over terbaik di EXIT.`,
+      subtitle: `Selamat datang kembali, ${displayNickname}! Kelola investasi, pantau performa, dan temukan peluang take-over terbaik di EXIT.`,
     },
     '/app/marketplace': {
       title: 'Marketplace',
@@ -63,10 +86,11 @@ export const AppShell: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-ivory text-ink flex">
-      {/* Sidebar Desktop & Mobile Drawer */}
+    <div className="dashboard-theme min-h-screen bg-ivory text-ink flex overflow-x-hidden">
+      {/* Sidebar Terang Desktop (Penuh / Ringkas) & Mobile Drawer */}
       <Sidebar
         isOpen={mobileMenuOpen}
+        isCollapsed={sidebarCollapsed}
         onClose={() => setMobileMenuOpen(false)}
       />
 
@@ -74,14 +98,19 @@ export const AppShell: React.FC = () => {
       {mobileMenuOpen && (
         <div
           onClick={() => setMobileMenuOpen(false)}
-          className="fixed inset-0 bg-navy/40 backdrop-blur-xs z-30 lg:hidden"
+          className="fixed inset-0 bg-navy/40 backdrop-blur-[2px] z-30 lg:hidden transition-opacity"
         />
       )}
 
-      {/* Main Content Area */}
-      <div className="flex-1 lg:pl-sidebar flex flex-col min-h-screen w-full">
+      {/* Main Content Area: menyesuaikan lebar sidebar secara halus */}
+      <div
+        className={`flex-1 flex flex-col min-h-screen w-full min-w-0 transition-[padding] duration-300 ease-out ${sidebarCollapsed ? 'lg:pl-[76px]' : 'lg:pl-[240px]'
+          }`}
+      >
         <Topbar
           onOpenMobileMenu={() => setMobileMenuOpen(true)}
+          onToggleDesktopSidebar={handleToggleDesktopSidebar}
+          isSidebarCollapsed={sidebarCollapsed}
           title={currentMeta.title}
           subtitle={currentMeta.subtitle}
         />
